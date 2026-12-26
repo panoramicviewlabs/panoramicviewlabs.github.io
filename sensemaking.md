@@ -38,6 +38,10 @@ npx skills add panoramicviewlabs/spec
   <li><strong>Feedback &amp; Recommendations (<code>zdots-ctx</code> / <code>ctx-mcp</code> / <code>zdots-issue</code>):</strong> Hydrates prior lessons, files friction tagged by <code>--reporter</code>, and inspects <code>zdots-ctx recommend</code> alongside <code>~/.config/adots/handoffs/</code>.</li>
 </ul>
 
+<div class="diagram-frame" style="margin-block: 1.25rem 1.75rem;">
+  <img src="{{ '/assets/diagrams/agent-role-lift-and-tensions.svg' | relative_url }}" alt="Counterbalancing role architecture showing strengths and blind-spot checks across Human Operator, Council Steward, Seam and Provenance Analyst, System Cartographer, Pavel, Boundary and Privacy Auditor, Adversarial Skeptic, Canon and Contract Arbiter, and Verification Gatekeeper." />
+</div>
+
 <h2>2. Sensemaking Discrete Workflows: Finding Candidate Seams</h2>
 
 <ol>
