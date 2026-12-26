@@ -222,7 +222,24 @@ try {
       throw new Error(`/syllabus/ graph/vector interaction failed on ${vp.name}: ${JSON.stringify(syllabusCheck)}`);
     }
 
-    console.log(`${vp.name}: viewer=[${viewerCheck.text.slice(0, 70)}...] phx=[${phalanxCheck.text}] syllabus=[nodes=${syllabusCheck.nodes}] paletteMatches=${paletteCheck.visible} OK`);
+    const cardsCheck = await navAndAssertClean("/cards/", `(() => {
+      document.getElementById("pvlStudyFlipBtn")?.click();
+      const flippedText = document.getElementById("pvlStudyMount")?.textContent || "";
+      document.getElementById("pvlModeGridBtn")?.click();
+      const gridCards = document.querySelectorAll("#pvlCardsGrid .pvl-flashcard").length;
+      document.getElementById("pvlModeStudyBtn")?.click();
+      return {
+        flipped: flippedText.includes("Tells:"),
+        gridCards,
+        text: flippedText.slice(0, 120),
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+      };
+    })()`);
+    if (!cardsCheck.flipped || cardsCheck.gridCards !== 52) {
+      throw new Error(`/cards/ interaction failed on ${vp.name}: ${JSON.stringify(cardsCheck)}`);
+    }
+
+    console.log(`${vp.name}: viewer=[${viewerCheck.text.slice(0, 70)}...] phx=[${phalanxCheck.text}] syllabus=[nodes=${syllabusCheck.nodes}] cards=[${cardsCheck.gridCards}] paletteMatches=${paletteCheck.visible} OK`);
   }
 
   if (runtimeErrors.length > 0) {

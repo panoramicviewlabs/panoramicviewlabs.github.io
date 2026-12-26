@@ -318,3 +318,19 @@ nodes:
       - title: "For Developers Hub"
         url: "/developers/"
         note: "Back to Developer Hub"
+
+  /cards/:
+    terrain: "Learn & Concepts"
+    terrain_url: "/learn/"
+    provenance: "52-Card Practitioner Deck · Study, Anki TSV & Duplex Print"
+    summary: "Agile-in-a-Flash style index cards covering Conway, Goodhart, Nyquist, Little's Law, POSIWID, and 47 more engineering laws."
+    onward:
+      - title: "8-Module Keyed Syllabus"
+        url: "/syllabus/"
+        note: "Explore the 5D graph linking every law to proofs and essays"
+      - title: "41 Concepts & Definitions"
+        url: "/concepts/"
+        note: "Full reference clusters and OpenTelemetry parity"
+      - title: "Learner Guide"
+        url: "/learn/"
+        note: "Follow the 4-rung observability path"

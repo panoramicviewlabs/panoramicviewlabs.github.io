@@ -1622,3 +1622,181 @@ summary:hover { color: var(--gold); }
   font-size: 0.76rem;
   color: var(--soft);
 }
+
+/* Laws in a Flash 52-card study deck */
+.pvl-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.pvl-cards-studio {
+  margin-block: 1.5rem 2.5rem;
+}
+.pvl-cards-toolbar,
+.pvl-cards-toolbar-left,
+.pvl-cards-controls,
+.pvl-axis-filters,
+.pvl-study-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.pvl-cards-toolbar {
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+.pvl-cards-pill {
+  font: 600 0.78rem var(--mono);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--gold);
+}
+.pvl-cards-search {
+  min-inline-size: min(100%, 260px);
+  min-block-size: 40px;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.pvl-axis-filters {
+  margin-bottom: 1.15rem;
+}
+.pvl-study-mount {
+  max-width: 720px;
+  margin-inline: auto;
+}
+.pvl-study-nav {
+  justify-content: center;
+  margin-top: 1rem;
+}
+.pvl-study-pos {
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-top: 0.55rem;
+}
+.pvl-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1rem;
+}
+.pvl-flashcard {
+  container-type: inline-size;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  overflow-wrap: anywhere;
+}
+.pvl-flashcard.is-flipped {
+  background: var(--panel);
+  border-color: var(--cyan);
+}
+.pvl-fc-face {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 260px;
+}
+.pvl-fc-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font: 600 0.74rem var(--mono);
+  color: var(--muted);
+}
+.pvl-fc-suit {
+  border: 1px solid var(--cyan);
+  border-radius: 6px;
+  padding: 0.14rem 0.45rem;
+  letter-spacing: 0.04em;
+}
+.pvl-fc-title {
+  margin: 0;
+  font-size: 1.22rem;
+  line-height: 1.25;
+}
+.pvl-fc-attr {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--soft);
+  font-style: italic;
+}
+.pvl-fc-maxim {
+  margin: 0.25rem 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--text);
+  font-weight: 500;
+}
+.pvl-fc-tension,
+.pvl-fc-check,
+.pvl-fc-trap {
+  margin: 0;
+  padding: 0.55rem 0.72rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  line-height: 1.42;
+}
+.pvl-fc-tension {
+  background: rgba(127, 180, 202, 0.08);
+  border: 1px solid rgba(127, 180, 202, 0.25);
+}
+.pvl-fc-check {
+  background: rgba(152, 187, 108, 0.1);
+  border: 1px solid rgba(152, 187, 108, 0.35);
+}
+.pvl-fc-trap {
+  background: rgba(255, 93, 98, 0.09);
+  border: 1px solid rgba(255, 93, 98, 0.28);
+}
+.pvl-fc-block {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.42;
+}
+.pvl-fc-block ul {
+  margin: 0.3rem 0 0 1.1rem;
+  padding: 0;
+}
+.pvl-fc-foot {
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+.pvl-fc-flip-btn {
+  appearance: none;
+  min-block-size: 44px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--cyan);
+  background: rgba(127, 180, 202, 0.12);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pvl-fc-flip-btn:hover {
+  background: rgba(127, 180, 202, 0.22);
+}
+@media print {
+  .site-header, .site-footer, .pvl-cards-toolbar, .pvl-axis-filters, .pvl-study-nav, .pvl-fc-flip-btn {
+    display: none !important;
+  }
+}

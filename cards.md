@@ -1,0 +1,64 @@
+---
+layout: default
+title: "Laws of Software Engineering in a Flash (52-Card Deck)"
+description: "An interactive, printable 52-card Agile-in-a-Flash style deck uniting software engineering laws, runtime tells, deterministic checks, and companion concept shorts."
+image: /assets/images/og-learn.png
+---
+
+{% assign deck = site.data.laws_deck %}
+
+<section class="hero">
+  <p class="eyebrow">Flash Card Deck &middot; {{ deck.cards.size }} Cards Across 5 Axes</p>
+  <h1>Laws of Software Engineering in a Flash</h1>
+  <p class="lede">
+    Inspired by the index-card discipline of <em>Agile in a Flash</em> and the dual-sided printable design of Phalanx Duel: every card compresses one engineering law onto a <strong>Front</strong> (maxim + intuition question) and a <strong>Back</strong> (runtime tells, counter-move, binary invariant, and trap).
+  </p>
+  <div class="cta-row">
+    <a class="btn primary" href="{{ deck.pdf_url | relative_url }}" download>Download Duplex Printable PDF (52 Cards)</a>
+    <button type="button" class="btn" id="pvlExportAnkiBtn">Export Anki / Quizlet TSV</button>
+    <a class="btn" href="{{ '/syllabus/' | relative_url }}">8-Module Keyed Syllabus</a>
+    <a class="btn" href="{{ '/concepts/' | relative_url }}">41 Clustered Concepts</a>
+  </div>
+</section>
+
+<section class="pvl-cards-studio" aria-labelledby="pvl-study-heading">
+  <div class="pvl-cards-toolbar">
+    <div class="pvl-cards-toolbar-left">
+      <h2 id="pvl-study-heading" style="margin:0; font-size:1.15rem;">Study &amp; Browse Deck</h2>
+      <span id="pvlCardsCount" class="pvl-cards-pill">52 of 52 cards</span>
+    </div>
+    <div class="pvl-cards-controls">
+      <label class="pvl-sr-only" for="pvlCardsSearch">Filter cards by keyword</label>
+      <input type="search" id="pvlCardsSearch" class="pvl-cards-search" placeholder="Search Conway, Nyquist, Z3, timeout..." autocomplete="off" />
+      <div class="pvl-mode-toggle" role="group" aria-label="Deck view mode">
+        <button type="button" class="syll-btn active" id="pvlModeStudyBtn" aria-pressed="true">Study Card</button>
+        <button type="button" class="syll-btn" id="pvlModeGridBtn" aria-pressed="false">Full 52 Grid</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pvl-axis-filters" role="group" aria-label="Filter cards by conceptual axis">
+    <button type="button" class="syll-btn active" data-axis="all">All ({{ deck.cards.size }})</button>
+    {% for ax in deck.axes %}
+    <button type="button" class="syll-btn" data-axis="{{ ax.id }}">{{ ax.suit }} &middot; {{ ax.label }}</button>
+    {% endfor %}
+  </div>
+
+  <div id="pvlStudyStage" class="pvl-study-stage">
+    <div id="pvlStudyMount" class="pvl-study-mount"></div>
+    <div class="pvl-study-nav">
+      <button type="button" class="btn" id="pvlStudyPrevBtn">Prev (&larr;)</button>
+      <button type="button" class="btn primary" id="pvlStudyFlipBtn">Flip Card (Space)</button>
+      <button type="button" class="btn" id="pvlStudyShuffleBtn">Shuffle</button>
+      <button type="button" class="btn" id="pvlStudyNextBtn">Next (&rarr;)</button>
+    </div>
+    <p id="pvlStudyPosition" class="pvl-study-pos" aria-live="polite"></p>
+  </div>
+
+  <div id="pvlCardsGrid" class="pvl-cards-grid" hidden></div>
+</section>
+
+<script type="application/json" id="pvl-laws-deck-data">
+{{ deck | jsonify }}
+</script>
+<script src="{{ '/assets/js/panoramic-cards.js' | relative_url }}" defer></script>
