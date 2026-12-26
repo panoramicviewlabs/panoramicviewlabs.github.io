@@ -1,0 +1,1576 @@
+{
+  "schema_version": "ccs.recovery.bundle.v1",
+  "repo": "just3ws/ccs",
+  "source_revision": "be490f4",
+  "oracle_revision": "cb5d6d3",
+  "ast_stats": {
+    "graphify_nodes": 933,
+    "graphify_edges": 931,
+    "skipped_files": 169,
+    "total_files": 411,
+    "zero_symbol_code_files": 72
+  },
+  "catalog": {
+    "schema_version": 1,
+    "registry_id": "ccs.panoramic.recovered.v1",
+    "source_system_id": "ccs",
+    "reviewed_source_revision": "be490f4",
+    "source_revision_state": "reviewed",
+    "description": "Recovered embedded workflows, implicit goals, ingresses, egresses, and broken seams for Chicago Code Camp (just3ws/ccs, Rails 3 / Ruby 1.9.3 era).",
+    "narrative": {
+      "narrative_id": "narrative/ccs-platform",
+      "stated_purpose": "Operate the annual free May Saturday Chicago Code Camp conference lifecycle from attendee preregistration and CFP talk intake through committee curation, speaker RSVP, public session showcase, and printable day-of-camp schedule publication.",
+      "promise": "Every attendee signup, speaker proposal, admin curation decision, schedule assignment, and CMS page lookup reaches a durable database state or explicit rejection/redirect with working mailers and role authorization.",
+      "consequence_if_broken": "Talk acceptances lose their back-reference or crash in ruby-debug, speaker confirmation and acceptance emails never leave the app, bulk CSV speaker imports fail on commented controller code, and schedule/session page caches serve stale HTML.",
+      "assumptions": [
+        "Annual conference edition is isolated via VERSION_TAG default_scope on Sesja and Submission.",
+        "ActiveAdmin, Devise, and CanCan govern speaker and admin role transitions.",
+        "Dockerized oracle archive just3ws/ccs-2025-12 preserves legacy Ruby 1.9.3 + PostgreSQL 9.6 runtime behavior for characterization testing."
+      ],
+      "non_goals": [
+        "Paid ticketing or payment gateway processing.",
+        "Multi-tenant SaaS separation outside single-edition VERSION_TAG scoping."
+      ],
+      "acceptable_interrupts": [
+        "held: preregistration duplicate email rejected with validation error",
+        "rejected: CanCan::AccessDenied redirects unauthorized user to root_url",
+        "deferred: anonymous CMS lookup for unknown permalink redirects to root_url"
+      ],
+      "dialogue_prompt": "Compare each stated 2012 conference promise against the recovered source seams and Docker oracle before upgrading Rails gems or rewriting routes."
+    },
+    "communities": [
+      {
+        "id": "community/chicago-code-camp",
+        "name": "Chicago Code Camp (CCS)",
+        "description": "Community software conference web platform recoverably anchored across public intake, conference operations, and retired/broken seams.",
+        "lifecycle": "candidate"
+      }
+    ],
+    "domains": [
+      {
+        "id": "domain/ccs-public-cfp",
+        "community_id": "community/chicago-code-camp",
+        "name": "Public Interest, CFP Intake & Content",
+        "domain_type": "bounded_context",
+        "lifecycle": "candidate",
+        "narrative": {
+          "stated_purpose": "Convert anonymous developers into preregistered subscribers, CFP speakers, and readers of camp landing pages.",
+          "promise": "Every public form submission validates cleanly, auto-provisions speaker identity when missing, and resolves custom CMS routes cleanly.",
+          "consequence_if_broken": "Auto-provisioned speakers receive no Devise confirmation email and depend on raw temporary passwords flashed inline."
+        }
+      },
+      {
+        "id": "domain/ccs-conference-ops",
+        "community_id": "community/chicago-code-camp",
+        "name": "Committee Curation, Showcase & Schedule",
+        "domain_type": "bounded_context",
+        "lifecycle": "candidate",
+        "narrative": {
+          "stated_purpose": "Promote accepted submissions into sessions, collect speaker RSVPs, expose approved speakers/sessions, and publish the room/time-slot schedule matrix.",
+          "promise": "Accept/reject actions persist bilateral Submission <-> Sesja links cleanly, expire stale page caches on mutation, and publish day-of-camp HTML/Atom views.",
+          "consequence_if_broken": "Admin promotion hits leftover ruby-debug calls, drops submission.sesja_id persistence, raises unhandled TODO on reject, and omits emails."
+        }
+      },
+      {
+        "id": "domain/ccs-legacy-dead-seams",
+        "community_id": "community/chicago-code-camp",
+        "name": "Authorization Boundary & Retired Dead Seams",
+        "domain_type": "governance_and_risk",
+        "lifecycle": "candidate",
+        "narrative": {
+          "stated_purpose": "Isolate CanCan role boundaries, hardcoded mailers, and commented-out AWS/CSV import routes so recovery tests account for half-retired code before modernization.",
+          "promise": "No live route or model validation references commented-out upload/import code in production recovery slices.",
+          "consequence_if_broken": "Live routes point at empty ImportsController methods and Import validations reject saves without Paperclip attachments."
+        }
+      }
+    ],
+    "assets": [
+      {
+        "id": "workflow/chicago-code-camp-lifecycle",
+        "type": "workflow_contract",
+        "name": "End-to-End Chicago Code Camp Edition Lifecycle",
+        "domain_id": "domain/ccs-conference-ops",
+        "lifecycle": "candidate",
+        "composes": [
+          "workflow/preregistration-interest",
+          "workflow/talk-submission-and-auto-speaker",
+          "workflow/submission-review-and-promotion",
+          "workflow/speaker-rsvp-and-public-showcase",
+          "workflow/schedule-publication",
+          "workflow/public-sponsors-directory",
+          "workflow/admin-backoffice",
+          "workflow/user-authentication",
+          "workflow/cms-catchall-content",
+          "gate/cancan-role-boundary",
+          "gate/feature-flag-switch"
+        ],
+        "narrative": {
+          "narrative_id": "narrative/ccs-lifecycle",
+          "stated_purpose": "Carry a single conference edition cleanly from pre-launch interest capture to CFP intake, committee curation, RSVP confirmation, public speaker/session showcase, and schedule publication.",
+          "promise": "Each stage hands off persisted VERSION_TAG-scoped records without dropping causal links between User, Submission, Sesja, and Schedule.",
+          "consequence_if_broken": "Breaks inside submission promotion, email delivery, or CSV import force manual database edits between CFP close and schedule publication.",
+          "dialogue_prompt": "Walk each composed child workflow through the legacy Docker oracle to capture HTTP fixtures before repairing broken Ruby seams."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "config/routes.rb",
+            "start_line": 4,
+            "end_line": 48
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "doc/retrospective-and-roadmap.md",
+            "start_line": 1,
+            "end_line": 67
+          }
+        ]
+      },
+      {
+        "id": "workflow/preregistration-interest",
+        "type": "workflow_contract",
+        "name": "Preregistration Interest Loop",
+        "domain_id": "domain/ccs-public-cfp",
+        "lifecycle": "candidate",
+        "parent_asset_id": "workflow/chicago-code-camp-lifecycle",
+        "narrative": {
+          "narrative_id": "narrative/ccs-preregistration",
+          "stated_purpose": "Capture early attendee email addresses with NEW/CONTACTED/BLOCKED batch statuses so organizers can announce dates without spam filtering.",
+          "promise": "Valid unique email POST /preregistrations stores status NEW and exposes admin CSV export.",
+          "consequence_if_broken": "Duplicate or invalid emails fail with ActiveRecord validation errors without dedicated automated controller specs.",
+          "acceptable_interrupts": [
+            "held: duplicate or invalid email returns validation error and redirects to preregistrations"
+          ],
+          "dialogue_prompt": "Verify whether admin CSV export on PreregistrationsController#index is authorization-gated before modernizing."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/controllers/preregistrations_controller.rb",
+            "start_line": 1,
+            "end_line": 39
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/models/preregistration.rb",
+            "start_line": 1,
+            "end_line": 27
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "config/routes.rb",
+            "start_line": 35,
+            "end_line": 35
+          }
+        ]
+      },
+      {
+        "id": "workflow/talk-submission-and-auto-speaker",
+        "type": "workflow_contract",
+        "name": "CFP Talk Submission & Auto-Speaker Account",
+        "domain_id": "domain/ccs-public-cfp",
+        "lifecycle": "candidate",
+        "parent_asset_id": "workflow/chicago-code-camp-lifecycle",
+        "narrative": {
+          "narrative_id": "narrative/ccs-cfp-submission",
+          "stated_purpose": "Let aspiring speakers submit talk proposals without registering beforehand by finding or auto-provisioning a speaker User account inline.",
+          "promise": "POST /submissions binds or creates a speaker account, saves the VERSION_TAG-scoped Submission, and notifies the submitter.",
+          "consequence_if_broken": "Narrative tension: broken_promise / silent_drift: SubmissionsController#create calls user.skip_confirmation!, leaves Devise::Mailer commented out, and flashes the generated temporary password directly to the browser. Oracle runtime execution also proved GET /submissions crashes HTTP 500 for anonymous visitors at app/views/submissions/index.html.haml:4 (Called id for nil on current_user.id).",
+          "assumptions": [
+            "Cucumber features/submissions.feature explicitly tests temporary password flash output and multi-session reuse for existing emails."
+          ],
+          "acceptable_interrupts": [
+            "rejected: invalid submission or invalid auto-user attributes render new form with errors"
+          ],
+          "dialogue_prompt": "Characterization tests must capture temporary-password flash behavior before replacing skip_confirmation! with queued Devise mailer delivery."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/controllers/submissions_controller.rb",
+            "start_line": 84,
+            "end_line": 142
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/models/submission.rb",
+            "start_line": 1,
+            "end_line": 47
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/views/submissions/index.html.haml",
+            "start_line": 1,
+            "end_line": 13
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "features/submissions.feature",
+            "start_line": 1,
+            "end_line": 25
+          }
+        ]
+      },
+      {
+        "id": "workflow/submission-review-and-promotion",
+        "type": "workflow_contract",
+        "name": "Committee Review & Sesja Promotion (Broken Seams)",
+        "domain_id": "domain/ccs-conference-ops",
+        "lifecycle": "candidate",
+        "parent_asset_id": "workflow/chicago-code-camp-lifecycle",
+        "narrative": {
+          "narrative_id": "narrative/ccs-submission-promotion",
+          "stated_purpose": "Promote an approved Submission into a public Sesja record and notify the speaker, or explicitly reject a declined proposal.",
+          "promise": "Committee accept persists both Sesja and submission.sesja_id plus acceptance email; committee reject transitions declined state cleanly.",
+          "consequence_if_broken": "Narrative tension: broken_promise: accept hits require 'ruby-debug'; debugger (line 24), fails to call submission.save! after assigning sesja_id, leaves acceptance email as a comment, and reject executes raise TODO (line 61).",
+          "acceptable_interrupts": [
+            "rejected: committee declines proposal (currently unimplemented raise TODO interrupt)"
+          ],
+          "dialogue_prompt": "First recovery milestone: strip ruby-debug, wrap Sesja creation and submission.save! inside a transaction, implement reject status/timestamp, and wire acceptance mailer."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/controllers/submissions_controller.rb",
+            "start_line": 22,
+            "end_line": 65
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/models/sesja.rb",
+            "start_line": 1,
+            "end_line": 74
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "config/routes.rb",
+            "start_line": 37,
+            "end_line": 39
+          }
+        ]
+      },
+      {
+        "id": "workflow/speaker-rsvp-and-public-showcase",
+        "type": "workflow_contract",
+        "name": "Speaker RSVP & Public Session/Speaker Showcase",
+        "domain_id": "domain/ccs-conference-ops",
+        "lifecycle": "candidate",
+        "parent_asset_id": "workflow/chicago-code-camp-lifecycle",
+        "narrative": {
+          "narrative_id": "narrative/ccs-public-showcase",
+          "stated_purpose": "Expose only speaker-confirmed (rsvped_at present) sessions and speakers at root and /speakers with static page caching.",
+          "promise": "Public / and /sessions render displayable VERSION_TAG sessions while mutations call expire_page to clear stale cache files.",
+          "consequence_if_broken": "Narrative tension: silent_drift: User#displayable? is an empty stub (# TODO), and Notifications#speaker_reminder hardcodes :to => mdh@just3ws.com instead of the speaker address.",
+          "dialogue_prompt": "Decide whether User#displayable? should delegate to User.speakers.with_rsvped_sessions or replace caches_page with fragment caching."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/controllers/sesjas_controller.rb",
+            "start_line": 1,
+            "end_line": 56
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/controllers/users_controller.rb",
+            "start_line": 1,
+            "end_line": 34
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/models/user.rb",
+            "start_line": 44,
+            "end_line": 70
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/mailers/notifications.rb",
+            "start_line": 1,
+            "end_line": 13
+          }
+        ]
+      },
+      {
+        "id": "workflow/schedule-publication",
+        "type": "workflow_contract",
+        "name": "Room & TimeSlot Schedule Matrix Publication",
+        "domain_id": "domain/ccs-conference-ops",
+        "lifecycle": "candidate",
+        "parent_asset_id": "workflow/chicago-code-camp-lifecycle",
+        "narrative": {
+          "narrative_id": "narrative/ccs-schedule-publication",
+          "stated_purpose": "Publish the assigned Room x TimeSlot x Sesja schedule matrix in standard HTML, printable day-of-camp layout (?printable), and Atom syndication formats.",
+          "promise": "Schedule#assigned groups assigned sessions by time slot with cross-table MAX(updated_at) cache freshness and expire_page invalidation on admin edits.",
+          "consequence_if_broken": "Database union SQL in Schedule.last_updated_at fails if time_slots, rooms, schedules, or sesjas schemas drift, and oracle execution proved GET /schedules?printable=true crashes HTTP 500 on sparse/empty schedules because app/views/schedules/printable.html.haml:1 chains flatten!.compact!.uniq!.sort! where Ruby bang methods return nil.",
+          "dialogue_prompt": "Replace raw union SQL DateTime.parse cleanly under characterization tests when upgrading ActiveRecord."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/controllers/schedules_controller.rb",
+            "start_line": 1,
+            "end_line": 71
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/models/schedule.rb",
+            "start_line": 1,
+            "end_line": 47
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/views/schedules/printable.html.haml",
+            "start_line": 1,
+            "end_line": 39
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "config/routes.rb",
+            "start_line": 16,
+            "end_line": 17
+          }
+        ]
+      },
+      {
+        "id": "workflow/speaker-csv-import",
+        "type": "workflow_contract",
+        "name": "Bulk Speaker CSV Import (Dead Seam)",
+        "domain_id": "domain/ccs-legacy-dead-seams",
+        "lifecycle": "deprecated",
+        "narrative": {
+          "narrative_id": "narrative/ccs-speaker-csv-import",
+          "stated_purpose": "Allow admins to upload CSV rosters to bulk-invite speakers and create sessions via Paperclip/S3.",
+          "promise": "Uploaded CSV creates Import attachment and triggers imports#proc_csv speaker invitations.",
+          "consequence_if_broken": "Narrative tension: stale_narrative / broken_promise: routes still expose resources :imports and /import/proc/:id while ImportsController is entirely commented out and Import#has_attached_file :csv is disabled.",
+          "dialogue_prompt": "Decide explicitly during recovery whether to delete /imports routes and models or replace Paperclip/S3 with ActiveStorage CSV import."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/controllers/imports_controller.rb",
+            "start_line": 1,
+            "end_line": 81
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/models/import.rb",
+            "start_line": 1,
+            "end_line": 39
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "config/routes.rb",
+            "start_line": 34,
+            "end_line": 42
+          }
+        ]
+      },
+      {
+        "id": "workflow/cms-catchall-content",
+        "type": "workflow_contract",
+        "name": "CMS Catch-All Content Resolution & Missing-Page Redirect",
+        "domain_id": "domain/ccs-public-cfp",
+        "lifecycle": "candidate",
+        "parent_asset_id": "workflow/chicago-code-camp-lifecycle",
+        "narrative": {
+          "narrative_id": "narrative/ccs-cms-catchall",
+          "stated_purpose": "Serve arbitrary organizer markdown/HTML pages at top-level URLs (/:path) while letting admins seamlessly create missing slugs.",
+          "promise": "Known permalink renders content; unknown permalink sends admin users to new_content_path and visitors to root_url with notice. Oracle execution showed all 4 recorded ContentsController#show requests redirecting 302 due to unmatched paths falling through /:path.",
+          "consequence_if_broken": "Because match '/:path' sits just above root in config/routes.rb, any mistyped route silently enters ContentsController#show before 404 handling.",
+          "acceptable_interrupts": [
+            "held: authenticated admin redirected to new content authoring form for unknown permalink",
+            "deferred: anonymous visitor redirected to root_url with alert for unknown permalink"
+          ],
+          "dialogue_prompt": "Preserve route-ordering guard against Shadowed Routes when adding new top-level resources."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/controllers/contents_controller.rb",
+            "start_line": 1,
+            "end_line": 55
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/models/content.rb",
+            "start_line": 1,
+            "end_line": 25
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "features/contents.feature",
+            "start_line": 1,
+            "end_line": 9
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "config/routes.rb",
+            "start_line": 44,
+            "end_line": 46
+          }
+        ]
+      },
+      {
+        "id": "gate/cancan-role-boundary",
+        "type": "decision_gate",
+        "name": "CanCan Four-Tier Authorization Boundary Gate",
+        "domain_id": "domain/ccs-legacy-dead-seams",
+        "lifecycle": "candidate",
+        "parent_asset_id": "workflow/chicago-code-camp-lifecycle",
+        "narrative": {
+          "narrative_id": "narrative/ccs-cancan-gate",
+          "stated_purpose": "Enforce strict progressive privileges across guest, attendee, speaker, and admin roles and rescue CanCan::AccessDenied globally.",
+          "promise": "Guests read approved content and submit talks, speakers manage own sessions and comments, and admins manage all resources.",
+          "consequence_if_broken": "Verify Devise/CanCan interaction on custom member routes (/submissions/accept/:id, /submissions/reject/:id, /preregistrations.csv) during recovery.",
+          "acceptable_interrupts": [
+            "rejected: CanCan::AccessDenied rescues in ApplicationController and redirects to root_url"
+          ],
+          "dialogue_prompt": "Audit custom match routes in config/routes.rb alongside Ability rules to confirm non-admins cannot reach accept/reject or CSV exports."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/models/ability.rb",
+            "start_line": 1,
+            "end_line": 58
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/controllers/application_controller.rb",
+            "start_line": 1,
+            "end_line": 9
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "features/administration.feature",
+            "start_line": 1,
+            "end_line": 10
+          }
+        ]
+      },
+      {
+        "id": "workflow/admin-backoffice",
+        "type": "workflow_contract",
+        "name": "ActiveAdmin Operator Console & AdminUser Auth Scope",
+        "domain_id": "domain/ccs-conference-ops",
+        "lifecycle": "candidate",
+        "parent_asset_id": "workflow/chicago-code-camp-lifecycle",
+        "narrative": {
+          "narrative_id": "narrative/ccs-admin-backoffice",
+          "stated_purpose": "Provide conference organizers an ActiveAdmin backoffice under /admin isolated onto the AdminUser Devise model to manage users, sponsors, schedules, sessions, submissions, and feature flags.",
+          "promise": "Unauthenticated requests fail 401; signed-in AdminUsers inspect dashboards and export submission CSVs across 7 ActiveAdmin resource consoles.",
+          "consequence_if_broken": "Because Graphify emits zero AST symbols for ActiveAdmin DSL files and admin routes live behind AdminUser rather than User, static analysis misses how organizers actually operated the camp when SubmissionsController#accept/#reject were unfinished.",
+          "dialogue_prompt": "Compare ActiveAdmin resource mutations against public controller page-cache expiration so schedule and sponsor updates flush static caches."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "config/routes.rb",
+            "start_line": 7,
+            "end_line": 9
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/models/admin_user.rb",
+            "start_line": 1,
+            "end_line": 29
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/admin/dashboards.rb",
+            "start_line": 1,
+            "end_line": 44
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/admin/submissions.rb",
+            "start_line": 1,
+            "end_line": 33
+          }
+        ]
+      },
+      {
+        "id": "workflow/public-sponsors-directory",
+        "type": "workflow_contract",
+        "name": "Public Sponsors Showcase & Level Directory",
+        "domain_id": "domain/ccs-public-cfp",
+        "lifecycle": "candidate",
+        "parent_asset_id": "workflow/chicago-code-camp-lifecycle",
+        "narrative": {
+          "narrative_id": "narrative/ccs-public-sponsors",
+          "stated_purpose": "Publish VERSION_TAG-scoped camp sponsors grouped by SponsorshipLevel on /sponsors with HTTP caching and S3 logo attachments.",
+          "promise": "GET /sponsors renders sponsorship levels cleanly and mutations expire cached HTML cleanly.",
+          "consequence_if_broken": "Sponsor model depends on active Paperclip S3 configuration (ENV/S3Settings) and caches_page invalidation; missing cache expiration serves outdated sponsor tiers.",
+          "dialogue_prompt": "Check Sponsor Paperclip S3 logo paths against ccs-2012-static and replace S3 assumptions during modernization."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/controllers/sponsors_controller.rb",
+            "start_line": 1,
+            "end_line": 90
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/models/sponsor.rb",
+            "start_line": 1,
+            "end_line": 40
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "config/routes.rb",
+            "start_line": 23,
+            "end_line": 25
+          }
+        ]
+      },
+      {
+        "id": "workflow/user-authentication",
+        "type": "workflow_contract",
+        "name": "Devise User Identity Surface (/d/users)",
+        "domain_id": "domain/ccs-public-cfp",
+        "lifecycle": "candidate",
+        "parent_asset_id": "workflow/chicago-code-camp-lifecycle",
+        "narrative": {
+          "narrative_id": "narrative/ccs-user-auth",
+          "stated_purpose": "Handle speaker and attendee sign-in, sign-up, password reset, and account confirmation routes via Devise mounted under path_prefix /d.",
+          "promise": "Public /d/users/* authentication forms issue session cookies or 401 failures cleanly without colliding with ActiveAdmin AdminUser sessions.",
+          "consequence_if_broken": "Oracle trace recorded speaker sign-in/reset/confirmation requests hitting /d/users/* while all historical authentication Cucumber tests are commented out in features/authentication.feature.",
+          "dialogue_prompt": "Re-enable characterization coverage for /d/users sign-in alongside ActiveAdmin /admin/login to guard dual Devise scopes."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "config/routes.rb",
+            "start_line": 3,
+            "end_line": 5
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "config/initializers/devise.rb",
+            "start_line": 1,
+            "end_line": 35
+          },
+          {
+            "repo": "just3ws/ccs",
+            "path": "features/authentication.feature",
+            "start_line": 1,
+            "end_line": 15
+          }
+        ]
+      },
+      {
+        "id": "gate/feature-flag-switch",
+        "type": "decision_gate",
+        "name": "Database Feature-Flag Render Gate (Feature.ok?)",
+        "domain_id": "domain/ccs-conference-ops",
+        "lifecycle": "candidate",
+        "parent_asset_id": "workflow/chicago-code-camp-lifecycle",
+        "narrative": {
+          "narrative_id": "narrative/ccs-feature-flag-gate",
+          "stated_purpose": "Gate runtime UI surfaces (preregistrations form and image_logo header) via database rows queried by Feature.ok? during shared layout rendering.",
+          "promise": "Feature.ok? normalizes keys via format_name and toggles optional UI panels cleanly without redeploying.",
+          "consequence_if_broken": "Fired 86 times across 63 oracle HTTP requests (43 image_logo + 43 preregistrations), making it an invisible hot dependency in layouts; additionally, before_save :format_name at app/models/feature.rb:28-32 transforms name without assigning self.name = ...",
+          "dialogue_prompt": "Fix before_save :format_name assignment if preserving database feature flags, and account for per-request feature queries in caching/OTel plans."
+        },
+        "sources": [
+          {
+            "repo": "just3ws/ccs",
+            "path": "app/models/feature.rb",
+            "start_line": 1,
+            "end_line": 54
+          }
+        ]
+      }
+    ]
+  },
+  "diff_before": {
+    "cohort_filter": "all",
+    "events_processed": 212,
+    "static_nodes": [
+      "cancan-role-boundary",
+      "chicago-code-camp-lifecycle",
+      "cms-catchall-content",
+      "preregistration-interest",
+      "schedule-publication",
+      "speaker-csv-import",
+      "speaker-rsvp-and-public-showcase",
+      "submission-review-and-promotion",
+      "talk-submission-and-auto-speaker"
+    ],
+    "runtime_nodes": [
+      "admin-backoffice",
+      "cms-catchall-content",
+      "feature-flag-switch",
+      "public-sponsors-directory",
+      "schedule-publication",
+      "speaker-rsvp-and-public-showcase",
+      "talk-submission-and-auto-speaker",
+      "user-authentication"
+    ],
+    "static_edges": [
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "cancan-role-boundary"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "cms-catchall-content"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "preregistration-interest"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "schedule-publication"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "speaker-rsvp-and-public-showcase"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "submission-review-and-promotion"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "talk-submission-and-auto-speaker"
+      }
+    ],
+    "runtime_edges": [
+      {
+        "from": "admin-backoffice",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 2
+      },
+      {
+        "from": "cms-catchall-content",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 4
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "public-sponsors-directory",
+        "count": 6
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "schedule-publication",
+        "count": 5
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 23
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "user-authentication",
+        "count": 8
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "admin-backoffice",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "cms-catchall-content",
+        "count": 2
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "feature-flag-switch",
+        "count": 6
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "schedule-publication",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "schedule-publication",
+        "to": "cms-catchall-content",
+        "count": 1
+      },
+      {
+        "from": "schedule-publication",
+        "to": "feature-flag-switch",
+        "count": 5
+      },
+      {
+        "from": "schedule-publication",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 5
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "feature-flag-switch",
+        "count": 23
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "public-sponsors-directory",
+        "count": 6
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "schedule-publication",
+        "count": 3
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "user-authentication",
+        "count": 3
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "admin-backoffice",
+        "count": 1
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "cms-catchall-content",
+        "count": 1
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "feature-flag-switch",
+        "count": 1
+      },
+      {
+        "from": "user-authentication",
+        "to": "feature-flag-switch",
+        "count": 8
+      },
+      {
+        "from": "user-authentication",
+        "to": "schedule-publication",
+        "count": 2
+      },
+      {
+        "from": "user-authentication",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 1
+      }
+    ],
+    "matched_nodes": [
+      "cms-catchall-content",
+      "schedule-publication",
+      "speaker-rsvp-and-public-showcase",
+      "talk-submission-and-auto-speaker"
+    ],
+    "matched_edges": null,
+    "dead_branches": [
+      "cancan-role-boundary",
+      "chicago-code-camp-lifecycle",
+      "preregistration-interest",
+      "speaker-csv-import",
+      "submission-review-and-promotion"
+    ],
+    "dead_edges": [
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "cancan-role-boundary"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "cms-catchall-content"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "preregistration-interest"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "schedule-publication"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "speaker-rsvp-and-public-showcase"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "submission-review-and-promotion"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "talk-submission-and-auto-speaker"
+      }
+    ],
+    "shadow_paths": [
+      "admin-backoffice",
+      "feature-flag-switch",
+      "public-sponsors-directory",
+      "user-authentication"
+    ],
+    "shadow_edges": [
+      {
+        "from": "admin-backoffice",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 2
+      },
+      {
+        "from": "cms-catchall-content",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 4
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "public-sponsors-directory",
+        "count": 6
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "schedule-publication",
+        "count": 5
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 23
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "user-authentication",
+        "count": 8
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "admin-backoffice",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "cms-catchall-content",
+        "count": 2
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "feature-flag-switch",
+        "count": 6
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "schedule-publication",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "schedule-publication",
+        "to": "cms-catchall-content",
+        "count": 1
+      },
+      {
+        "from": "schedule-publication",
+        "to": "feature-flag-switch",
+        "count": 5
+      },
+      {
+        "from": "schedule-publication",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 5
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "feature-flag-switch",
+        "count": 23
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "public-sponsors-directory",
+        "count": 6
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "schedule-publication",
+        "count": 3
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "user-authentication",
+        "count": 3
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "admin-backoffice",
+        "count": 1
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "cms-catchall-content",
+        "count": 1
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "feature-flag-switch",
+        "count": 1
+      },
+      {
+        "from": "user-authentication",
+        "to": "feature-flag-switch",
+        "count": 8
+      },
+      {
+        "from": "user-authentication",
+        "to": "schedule-publication",
+        "count": 2
+      },
+      {
+        "from": "user-authentication",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 1
+      }
+    ],
+    "open_pairs": null,
+    "interrupts": {
+      "http_500": 2
+    },
+    "fault_hotspots": [
+      {
+        "workflow_id": "schedule-publication",
+        "error_code": "http_500",
+        "exception_type": "ActionView::Template::Error",
+        "filepath": "app/views/schedules/printable.html.haml",
+        "lineno": 1,
+        "count": 1
+      },
+      {
+        "workflow_id": "talk-submission-and-auto-speaker",
+        "error_code": "http_500",
+        "exception_type": "ActionView::Template::Error",
+        "filepath": "app/views/submissions/index.html.haml",
+        "lineno": 5,
+        "count": 1
+      }
+    ],
+    "flow_variety": {
+      "closed_pairs": 63,
+      "open_wip": 0,
+      "boundary_roles_observed": [
+        "egress",
+        "error",
+        "gate",
+        "ingress"
+      ],
+      "cohorts_observed": [
+        "control"
+      ],
+      "trace_context_linked": 0,
+      "uncataloged_edges": 27
+    }
+  },
+  "diff_after": {
+    "cohort_filter": "all",
+    "events_processed": 212,
+    "static_nodes": [
+      "admin-backoffice",
+      "cancan-role-boundary",
+      "chicago-code-camp-lifecycle",
+      "cms-catchall-content",
+      "feature-flag-switch",
+      "preregistration-interest",
+      "public-sponsors-directory",
+      "schedule-publication",
+      "speaker-csv-import",
+      "speaker-rsvp-and-public-showcase",
+      "submission-review-and-promotion",
+      "talk-submission-and-auto-speaker",
+      "user-authentication"
+    ],
+    "runtime_nodes": [
+      "admin-backoffice",
+      "cms-catchall-content",
+      "feature-flag-switch",
+      "public-sponsors-directory",
+      "schedule-publication",
+      "speaker-rsvp-and-public-showcase",
+      "talk-submission-and-auto-speaker",
+      "user-authentication"
+    ],
+    "static_edges": [
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "admin-backoffice"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "cancan-role-boundary"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "cms-catchall-content"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "feature-flag-switch"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "preregistration-interest"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "public-sponsors-directory"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "schedule-publication"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "speaker-rsvp-and-public-showcase"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "submission-review-and-promotion"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "talk-submission-and-auto-speaker"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "user-authentication"
+      }
+    ],
+    "runtime_edges": [
+      {
+        "from": "admin-backoffice",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 2
+      },
+      {
+        "from": "cms-catchall-content",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 4
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "public-sponsors-directory",
+        "count": 6
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "schedule-publication",
+        "count": 5
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 23
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "user-authentication",
+        "count": 8
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "admin-backoffice",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "cms-catchall-content",
+        "count": 2
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "feature-flag-switch",
+        "count": 6
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "schedule-publication",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "schedule-publication",
+        "to": "cms-catchall-content",
+        "count": 1
+      },
+      {
+        "from": "schedule-publication",
+        "to": "feature-flag-switch",
+        "count": 5
+      },
+      {
+        "from": "schedule-publication",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 5
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "feature-flag-switch",
+        "count": 23
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "public-sponsors-directory",
+        "count": 6
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "schedule-publication",
+        "count": 3
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "user-authentication",
+        "count": 3
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "admin-backoffice",
+        "count": 1
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "cms-catchall-content",
+        "count": 1
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "feature-flag-switch",
+        "count": 1
+      },
+      {
+        "from": "user-authentication",
+        "to": "feature-flag-switch",
+        "count": 8
+      },
+      {
+        "from": "user-authentication",
+        "to": "schedule-publication",
+        "count": 2
+      },
+      {
+        "from": "user-authentication",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 1
+      }
+    ],
+    "matched_nodes": [
+      "admin-backoffice",
+      "cms-catchall-content",
+      "feature-flag-switch",
+      "public-sponsors-directory",
+      "schedule-publication",
+      "speaker-rsvp-and-public-showcase",
+      "talk-submission-and-auto-speaker",
+      "user-authentication"
+    ],
+    "matched_edges": null,
+    "dead_branches": [
+      "cancan-role-boundary",
+      "chicago-code-camp-lifecycle",
+      "preregistration-interest",
+      "speaker-csv-import",
+      "submission-review-and-promotion"
+    ],
+    "dead_edges": [
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "admin-backoffice"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "cancan-role-boundary"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "cms-catchall-content"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "feature-flag-switch"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "preregistration-interest"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "public-sponsors-directory"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "schedule-publication"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "speaker-rsvp-and-public-showcase"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "submission-review-and-promotion"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "talk-submission-and-auto-speaker"
+      },
+      {
+        "from": "chicago-code-camp-lifecycle",
+        "to": "user-authentication"
+      }
+    ],
+    "shadow_paths": null,
+    "shadow_edges": [
+      {
+        "from": "admin-backoffice",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 2
+      },
+      {
+        "from": "cms-catchall-content",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 4
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "public-sponsors-directory",
+        "count": 6
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "schedule-publication",
+        "count": 5
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 23
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "feature-flag-switch",
+        "to": "user-authentication",
+        "count": 8
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "admin-backoffice",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "cms-catchall-content",
+        "count": 2
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "feature-flag-switch",
+        "count": 6
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "schedule-publication",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 1
+      },
+      {
+        "from": "public-sponsors-directory",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "schedule-publication",
+        "to": "cms-catchall-content",
+        "count": 1
+      },
+      {
+        "from": "schedule-publication",
+        "to": "feature-flag-switch",
+        "count": 5
+      },
+      {
+        "from": "schedule-publication",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 5
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "feature-flag-switch",
+        "count": 23
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "public-sponsors-directory",
+        "count": 6
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "schedule-publication",
+        "count": 3
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "talk-submission-and-auto-speaker",
+        "count": 1
+      },
+      {
+        "from": "speaker-rsvp-and-public-showcase",
+        "to": "user-authentication",
+        "count": 3
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "admin-backoffice",
+        "count": 1
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "cms-catchall-content",
+        "count": 1
+      },
+      {
+        "from": "talk-submission-and-auto-speaker",
+        "to": "feature-flag-switch",
+        "count": 1
+      },
+      {
+        "from": "user-authentication",
+        "to": "feature-flag-switch",
+        "count": 8
+      },
+      {
+        "from": "user-authentication",
+        "to": "schedule-publication",
+        "count": 2
+      },
+      {
+        "from": "user-authentication",
+        "to": "speaker-rsvp-and-public-showcase",
+        "count": 1
+      }
+    ],
+    "open_pairs": null,
+    "interrupts": {
+      "http_500": 2
+    },
+    "fault_hotspots": [
+      {
+        "workflow_id": "schedule-publication",
+        "error_code": "http_500",
+        "exception_type": "ActionView::Template::Error",
+        "filepath": "app/views/schedules/printable.html.haml",
+        "lineno": 1,
+        "count": 1
+      },
+      {
+        "workflow_id": "talk-submission-and-auto-speaker",
+        "error_code": "http_500",
+        "exception_type": "ActionView::Template::Error",
+        "filepath": "app/views/submissions/index.html.haml",
+        "lineno": 5,
+        "count": 1
+      }
+    ],
+    "cohort_comparison": {
+      "left_cohort": "control",
+      "right_cohort": "operational",
+      "shared_nodes": null,
+      "only_in_left": [
+        "admin-backoffice",
+        "cms-catchall-content",
+        "feature-flag-switch",
+        "public-sponsors-directory",
+        "schedule-publication",
+        "speaker-rsvp-and-public-showcase",
+        "talk-submission-and-auto-speaker",
+        "user-authentication"
+      ],
+      "only_in_right": null
+    },
+    "flow_variety": {
+      "closed_pairs": 63,
+      "open_wip": 0,
+      "boundary_roles_observed": [
+        "egress",
+        "error",
+        "gate",
+        "ingress"
+      ],
+      "cohorts_observed": [
+        "control"
+      ],
+      "trace_context_linked": 0,
+      "uncataloged_edges": 27
+    }
+  },
+  "audit": {
+    "root_dir": "/Users/mike/github.com/just3ws/ccs",
+    "test_health": {
+      "files": 12,
+      "active_cases": 13,
+      "commented_cases": 8
+    },
+    "findings": [
+      {
+        "rule": "chained_bang_mutator",
+        "severity": "high",
+        "path": "app/views/schedules/printable.html.haml",
+        "line": 1,
+        "summary": "Chained Ruby bang mutators (.flatten!.compact!.uniq!.sort!) crash on nil when any step makes zero changes",
+        "detail": "- rooms = @schedules.values.map {|k| k.map {|v| v.room.title if v.sesja}}.flatten!.compact!.uniq!.sort!"
+      },
+      {
+        "rule": "commented_test_suite_illusion",
+        "severity": "high",
+        "path": "features/administration.feature",
+        "line": 1,
+        "summary": "Test file has 0 active case(s) vs 1 commented-out case(s)"
+      },
+      {
+        "rule": "commented_test_suite_illusion",
+        "severity": "high",
+        "path": "features/authentication.feature",
+        "line": 1,
+        "summary": "Test file has 0 active case(s) vs 1 commented-out case(s)"
+      },
+      {
+        "rule": "commented_test_suite_illusion",
+        "severity": "high",
+        "path": "features/contents.feature",
+        "line": 1,
+        "summary": "Test file has 0 active case(s) vs 1 commented-out case(s)"
+      },
+      {
+        "rule": "commented_test_suite_illusion",
+        "severity": "high",
+        "path": "features/submissions.feature",
+        "line": 1,
+        "summary": "Test file has 0 active case(s) vs 1 commented-out case(s)"
+      },
+      {
+        "rule": "commented_test_suite_illusion",
+        "severity": "high",
+        "path": "spec/controllers/submissions_controller_spec.rb",
+        "line": 1,
+        "summary": "Test file has 0 active case(s) vs 2 commented-out case(s)"
+      },
+      {
+        "rule": "commented_test_suite_illusion",
+        "severity": "high",
+        "path": "spec/mailers/notifications_spec.rb",
+        "line": 1,
+        "summary": "Test file has 0 active case(s) vs 2 commented-out case(s)"
+      },
+      {
+        "rule": "leftover_debugger_or_todo",
+        "severity": "high",
+        "path": "app/controllers/submissions_controller.rb",
+        "line": 24,
+        "summary": "Active runtime blocker \"require 'ruby-debug'\" inside executable code",
+        "detail": "require 'ruby-debug'; debugger; puts 'debugger'"
+      },
+      {
+        "rule": "leftover_debugger_or_todo",
+        "severity": "high",
+        "path": "app/controllers/submissions_controller.rb",
+        "line": 61,
+        "summary": "Active runtime blocker \"raise TODO\" inside executable code",
+        "detail": "raise TODO"
+      },
+      {
+        "rule": "partial_auth_guard",
+        "severity": "high",
+        "path": "app/views/submissions/index.html.haml",
+        "line": 4,
+        "summary": "Dereferences current_user outside auth guard in template using user_signed_in?",
+        "detail": "%p= \"You have submitted #{pluralize(Submission.where(user_id: current_user.id).visible.count, 'proposal')}.\""
+      },
+      {
+        "rule": "partial_auth_guard",
+        "severity": "high",
+        "path": "app/views/submissions/index.html.haml",
+        "line": 9,
+        "summary": "Dereferences current_user outside auth guard in template using user_signed_in?",
+        "detail": "= render :partial => \"submission\", :collection => @submissions.where(user_id: current_user.id).visible(:order => :email)"
+      },
+      {
+        "rule": "noop_callback_transform",
+        "severity": "medium",
+        "path": "app/models/feature.rb",
+        "line": 30,
+        "summary": "Callback #format_name executes without assigning self.<attr> or persisting state",
+        "detail": "Feature.format_name(name) if name.present?"
+      }
+    ]
+  },
+  "oracle_port_collision": {
+    "file": "docker-compose.yml",
+    "line": 35,
+    "host_port": 5432,
+    "summary": "Compose host port :5432 conflicts with host postgresql@18 while Colima is stopped (empty 0B Lima disk)."
+  }
+}

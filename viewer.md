@@ -20,6 +20,7 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
     <button id="loadMixedBtn" class="btn preset-btn" data-preset="mixed" type="button">Load Mixed Multi-Terrain Demo</button>
     <button id="loadMediaBtn" class="btn preset-btn" data-preset="media" type="button">Media Pipeline + ztranscribe Run</button>
     <button id="loadPhalanxBtn" class="btn preset-btn" data-preset="phalanx" type="button">Phalanx Duel (Control Cohort)</button>
+    <button id="loadCcsBtn" class="btn preset-btn" data-preset="ccs" type="button">Chicago Code Camp (2012 Oracle)</button>
   </div>
 </section>
 
@@ -179,6 +180,16 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
       non_goals: ["Telemetry streams never leak hidden opponent deck order."],
       acceptable_interrupts: ["human_cancel"],
       dialogue_prompt: "Keep Phalanx reference tracer in cohort=control; check turn latency regressions between commits."
+    },
+    "ccs": {
+      narrative_id: "narrative/ccs-platform",
+      stated_purpose: "Operate the annual free Chicago Code Camp lifecycle from CFP intake and committee curation to confirmed showcase and printable day-of-camp schedule.",
+      promise: "Every public lookup, submission, schedule matrix request, and admin operation closes cleanly without crashing.",
+      consequence_if_broken: "Unparsed HAML templates crash HTTP 500 (/schedules?printable=true nil.compact!, anonymous /submissions nil.id), while live organizers operate through ActiveAdmin and Feature.ok? gates missed by AST scans.",
+      assumptions: ["Oracle capture from ccs-2025-12 reflects real Rails 3 / Ruby 1.9.3 request routing.", "All four historical Cucumber feature specs remain commented out until container specs run."],
+      non_goals: ["Does not establish live traffic coverage for unexercised /submissions/accept, /reject, or /imports seams."],
+      acceptable_interrupts: ["http_401 auth gate rejection"],
+      dialogue_prompt: "Inspect the two http_500 view crashes alongside the 86 Feature.ok? layout checks and ActiveAdmin paths: test what the app ACTUALLY does before modernizing Rails."
     },
     "mixed": {
       narrative_id: "narrative/multi-terrain-isolation",
@@ -632,6 +643,7 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
   const SHOWCASE_URL = "{{ '/assets/data/polyglot-showcase.jsonl' | relative_url }}";
   const PROOF_LAB_URL = "{{ '/assets/data/proof-lab.jsonl' | relative_url }}";
   const COMPARISON_URL = "{{ '/assets/data/with-vs-without.jsonl' | relative_url }}";
+  const CCS_URL = "{{ '/assets/data/ccs-oracle-2025-12.jsonl' | relative_url }}";
 
   document.getElementById("loadSplitLensBtn").addEventListener("click", () => {
     setActivePreset("split-lens");
@@ -645,6 +657,7 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
   document.getElementById("loadMixedBtn").addEventListener("click", () => { setActivePreset("mixed"); applyNarrativeInputs(PRESET_NARRATIVES["mixed"]); setPairFilter("all"); loadPreset([...MEDIA_LINES, ...PHALANX_LINES, ...GATE_LINES], "operational"); });
   document.getElementById("loadMediaBtn").addEventListener("click", () => { setActivePreset("media"); applyNarrativeInputs(PRESET_NARRATIVES["media"]); setPairFilter("all"); loadPreset([...MEDIA_LINES, ...GATE_LINES], "operational"); });
   document.getElementById("loadPhalanxBtn").addEventListener("click", () => { setActivePreset("phalanx"); applyNarrativeInputs(PRESET_NARRATIVES["phalanx"]); setPairFilter("all"); loadPreset(PHALANX_LINES, "control"); });
+  document.getElementById("loadCcsBtn").addEventListener("click", () => { setActivePreset("ccs"); applyNarrativeInputs(PRESET_NARRATIVES["ccs"]); setPairFilter("all"); loadRemoteStream(CCS_URL, "control"); });
   narrativePurposeInput.addEventListener("input", () => render());
   narrativePromiseInput.addEventListener("input", () => render());
   copyNarrativeBriefBtn.addEventListener("click", async () => {
@@ -699,6 +712,11 @@ description: Inspect JSONL telemetry runs, isolate synthetic control cohorts, an
     setActivePreset("phalanx");
     applyNarrativeInputs(PRESET_NARRATIVES["phalanx"]);
     loadPreset(PHALANX_LINES, phalanxCohort);
+  } else if (initialPreset === "ccs") {
+    const ccsCohort = params.has("cohort") ? initialCohort : "control";
+    setActivePreset("ccs");
+    applyNarrativeInputs(PRESET_NARRATIVES["ccs"]);
+    loadRemoteStream(CCS_URL, ccsCohort);
   } else {
     setActivePreset("showcase");
     applyNarrativeInputs(PRESET_NARRATIVES["showcase"]);

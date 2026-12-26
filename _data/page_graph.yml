@@ -165,15 +165,31 @@ nodes:
     provenance: "Live Case Study · 682 Event Replay"
     summary: "Event-sourced board derivation showing player state, MCTS bot intent, and nested phases."
     onward:
+      - title: "Chicago Code Camp Archaeology"
+        url: "/ccs/"
+        note: "Inspect decade-old Rails 3 oracle recovery live"
       - title: "Live Evidence Viewer"
         url: "/viewer/?preset=phalanx"
         note: "Inspect raw Phalanx JSONL & narrative tension"
-      - title: "Field Experiments"
-        url: "/experiments/"
-        note: "Compare against Rails and media-pipeline studies"
       - title: "Overview"
         url: "/"
         note: "Return to the Split-Lens overview"
+
+  /ccs/:
+    terrain: "Interactive Proof Labs"
+    terrain_url: "/4d-plus/"
+    provenance: "Cold-System Archaeology · 212 Oracle Events"
+    summary: "5-layer POSIWID request debugger, before/after conformance diff, and deterministic hazard audit on a 2012 Rails 3 app."
+    onward:
+      - title: "Open 212 CCS Events in Viewer"
+        url: "/viewer/?preset=ccs&cohort=control"
+        note: "Inspect raw projected pairs and narrative tension"
+      - title: "Phalanx Duel Telemetry"
+        url: "/phalanx/"
+        note: "Compare against event-sourced TypeScript gameplay telemetry"
+      - title: "Agent Sensemaking (Pavel)"
+        url: "/sensemaking/"
+        note: "See cold-repo fallback and non-AST sweep rules"
 
   /viewer/:
     terrain: "Interactive Proof Labs"

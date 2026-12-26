@@ -16,6 +16,7 @@ Panoramic View Labs builds concepts first and thin OpenTelemetry-native bindings
 - [90-Minute Livestream & Rewatch Script](https://panoramicviewlabs.github.io/livestream/): Complete 10-act technical walkthrough paired with runnable chapters (`make livestream`).
 - [With vs. Without Comparison](https://panoramicviewlabs.github.io/with-vs-without/): Visual walkthrough comparing stock HTTP monitoring against paired ingress-egress seam tracking.
 - [Live Evidence Viewer](https://panoramicviewlabs.github.io/viewer/): Interactive 4D trace and pair calibration explorer with operational and control cohorts.
+- [Chicago Code Camp Cold-Repo Archaeology](https://panoramicviewlabs.github.io/ccs/): Interactive 5-layer POSIWID explorer, Before/After conformance diff, and deterministic hazard audit on a 2012 Rails 3 system.
 - [Communicating Intent Through Blinkenlights Video Series](https://panoramicviewlabs.github.io/series/): Eight runnable walkthrough labs plus live narrated proof demo.
 
 ## Agent Skills & Discovery

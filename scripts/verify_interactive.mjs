@@ -115,7 +115,7 @@ try {
     await cdp("Emulation.setDeviceMetricsOverride", { width: vp.w, height: vp.h, deviceScaleFactor: 1, mobile: vp.mobile });
 
     const viewerCheck = await navAndAssertClean("/viewer/?preset=comparison", `(() => {
-      const presets = ["loadSplitLensBtn","loadShowcaseBtn","loadComparisonBtn","loadProofLabBtn","loadMixedBtn","loadMediaBtn","loadPhalanxBtn"];
+      const presets = ["loadSplitLensBtn","loadShowcaseBtn","loadComparisonBtn","loadProofLabBtn","loadMixedBtn","loadMediaBtn","loadPhalanxBtn","loadCcsBtn"];
       for (const id of presets) document.getElementById(id)?.click();
       document.getElementById("cohortSelect").value = "operational";
       document.getElementById("cohortSelect").dispatchEvent(new Event("change"));
@@ -159,6 +159,20 @@ try {
       };
     })()`);
     if (phxRealCheck.overflow > 0) throw new Error(`/phalanx/ real match overflow=${phxRealCheck.overflow}px`);
+
+    const ccsCheck = await navAndAssertClean("/ccs/", `(() => {
+      document.getElementById("pvlCcsNextBtn")?.click();
+      const cues = document.querySelectorAll(".ccs-cue-btn");
+      if (cues.length > 0) cues[0].click();
+      document.querySelector('.ccs-tab-btn[data-tab="audit"]')?.click();
+      document.querySelector('.ccs-tab-btn[data-tab="workflows"]')?.click();
+      document.querySelector('.ccs-tab-btn[data-tab="diff"]')?.click();
+      return {
+        text: [document.getElementById("pvlCcsCursorPill")?.textContent, document.getElementById("pvlCcsStatusPill")?.textContent, document.getElementById("pvlCcsTabBody")?.textContent.slice(0, 120)].join(" | "),
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+      };
+    })()`);
+    if (!ccsCheck.text.includes("HTTP_500")) throw new Error(`/ccs/ interactive cue check missing HTTP_500 state: ${ccsCheck.text}`);
 
     const d4Check = await navAndAssertClean("/4d-plus/", `(() => {
       document.getElementById("pvl4dNextBtn")?.click();
