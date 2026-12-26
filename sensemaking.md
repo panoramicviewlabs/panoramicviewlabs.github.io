@@ -38,8 +38,79 @@ npx skills add panoramicviewlabs/spec
   <li><strong>Feedback &amp; Recommendations (<code>zdots-ctx</code> / <code>ctx-mcp</code> / <code>zdots-issue</code>):</strong> Hydrates prior lessons, files friction tagged by <code>--reporter</code>, and inspects <code>zdots-ctx recommend</code> alongside <code>~/.config/adots/handoffs/</code>.</li>
 </ul>
 
-<div class="diagram-frame" style="margin-block: 1.25rem 1.75rem;">
+<div class="diagram-frame" style="margin-block: 1.25rem 1.25rem;">
   <img src="{{ '/assets/diagrams/agent-role-lift-and-tensions.svg' | relative_url }}" alt="Counterbalancing role architecture showing strengths and blind-spot checks across Human Operator, Council Steward, Seam and Provenance Analyst, System Cartographer, Pavel, Boundary and Privacy Auditor, Adversarial Skeptic, Canon and Contract Arbiter, and Verification Gatekeeper." />
+</div>
+
+<p class="section-lead">When all roles agree uncritically, the blades lie flat and generate zero lift. Pairing opposing strengths exposes each role's blind spots:</p>
+
+<div class="table-wrap" style="margin-bottom: 1.75rem;">
+  <table>
+    <thead>
+      <tr>
+        <th>Role</th>
+        <th>Superpower (What It Scoops Up)</th>
+        <th>Inherent Failure Mode (When Flat / Unchecked)</th>
+        <th>Checked By (Counter-Type)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Human Operator</strong></td>
+        <td>Somatic stakes, exogenous novelty, one-way-door judgment</td>
+        <td><strong>The words gap</strong> without exact formalisms or proof</td>
+        <td><strong>Adversarial Skeptic</strong>, <strong>Pavel</strong>, <strong>Verification Gatekeeper</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Council Steward</strong></td>
+        <td>Minimal quorum, proportional pacing (<em>Via Negativa</em>), Bonsai Pruning</td>
+        <td>Smoothing over real dissent into premature agreement</td>
+        <td><strong>Canon &amp; Contract Arbiter</strong>, <strong>Human Operator</strong></td>
+      </tr>
+      <tr>
+        <td><strong>System Cartographer</strong></td>
+        <td>Static C4 topology, Conway planes, Graphify AST paths</td>
+        <td>Sees theoretical or dead paths; blind to live waits and traffic</td>
+        <td><strong>Pavel</strong> (exposes shadow/dead routes in live telemetry)</td>
+      </tr>
+      <tr>
+        <td><strong>Pavel</strong> (<code>PVL</code>)</td>
+        <td>Runtime cohorts (<code>control</code> vs. <code>operational</code>), 4% drops, diffs</td>
+        <td>Confusing small or skewed samples with structural truth</td>
+        <td><strong>Adversarial Skeptic</strong>, <strong>System Cartographer</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Seam &amp; Provenance Analyst</strong></td>
+        <td>Primary files, historical transcripts, natural structural joints</td>
+        <td>Hoarding archival volume into context bloat</td>
+        <td><strong>Council Steward</strong> (<code>Careful Bonsai Pruning</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Boundary &amp; Privacy Auditor</strong></td>
+        <td>Secret/PHI scrubbing, low-cardinality metrics, TMI safety</td>
+        <td>Over-suppressing useful diagnostic clues into silence</td>
+        <td><strong>Pavel</strong>, <strong>Council Steward</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Adversarial Skeptic</strong></td>
+        <td>Exposing over-stitching, Goodhart drift, stale narrative specs</td>
+        <td>Analysis paralysis / pure critique with no forward slice</td>
+        <td><strong>Verification Gatekeeper</strong> (forces testable assertions)</td>
+      </tr>
+      <tr>
+        <td><strong>Canon &amp; Contract Arbiter</strong></td>
+        <td>Draft 2020-12 schemas, semconv invariants, contract halts</td>
+        <td><code>Map != Territory</code>: guarding outdated specs after reality shifts</td>
+        <td><strong>Adversarial Skeptic</strong>, <strong>Pavel</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Verification Gatekeeper</strong></td>
+        <td>Deterministic CI, <code>Z3 unsat</code>, replay hashes, Playwright checks</td>
+        <td>Certifying mocked green rituals (<strong>cargo-cult passing</strong>)</td>
+        <td><strong>Adversarial Skeptic</strong>, <strong>Boundary &amp; Privacy Auditor</strong></td>
+      </tr>
+    </tbody>
+  </table>
 </div>
 
 <h2>2. Sensemaking Discrete Workflows: Finding Candidate Seams</h2>
