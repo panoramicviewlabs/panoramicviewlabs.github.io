@@ -26,7 +26,7 @@ image: /assets/images/og-learn.png
     <article class="card">
       <p class="card-tag">1990s Shop Floor &amp; Pass Window</p>
       <h3>Approach 97 Dispatch &amp; the Orland Park Expo Rail</h3>
-      <p>Between truck tire work, an Approach 97 SQL tracker turned freight distance, fuel taxes, and state rules into legible dispatch decisions. At a 1990s Orland Park Red Lobster pass window, expediting taught the same lesson under heat lamps: four finished plates still fail the table if one dropped side order disappears between prep and the pass.</p>
+      <p>Between truck tire work, an Approach 97 SQL tracker turned freight distance, fuel taxes, and state rules into legible dispatch decisions. Working as an expediter at Red Lobster in Orland Park, IL in the 90s taught the same lesson under heat lamps: four finished plates still fail the table if one dropped side order disappears between prep and the pass.</p>
     </article>
     <article class="card">
       <p class="card-tag">2009 Snapshots, Libertyville &amp; SCMC</p>

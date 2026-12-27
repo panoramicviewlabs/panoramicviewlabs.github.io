@@ -175,7 +175,7 @@ cd spec &amp;&amp; make proof-lab</code></pre>
 
 <section aria-labelledby="builder-stand-heading">
   <h2 id="builder-stand-heading">Built by Mike Hall (<code>just3ws</code>) &middot; Why This Exists</h2>
-  <p class="section-lead">I built Panoramic View Labs because silent workflow failures do not care how green your gateway dashboard looks. Twenty-five years of writing dispatch SQL in a truck shop, expediting Friday rushes at an Orland Park pass window, debugging cross-ocean <code>.NET</code> and Rails rollouts, and co-founding Software Craftsmanship McHenry County went into one practical rule: speed without legible boundaries breeds silent drops.</p>
+  <p class="section-lead">I built Panoramic View Labs because silent workflow failures do not care how green your gateway dashboard looks. Writing dispatch SQL in a truck shop, working as an expediter at Red Lobster in Orland Park, IL in the 90s, debugging cross-ocean <code>.NET</code> and Rails rollouts, and co-founding Software Craftsmanship McHenry County went into one practical rule: speed without legible boundaries breeds silent drops.</p>
   <div class="cards cols-2">
     <article class="card">
       <p class="card-tag">The Craftsman Stance</p>
