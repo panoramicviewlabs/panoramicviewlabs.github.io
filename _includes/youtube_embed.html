@@ -1,0 +1,21 @@
+{% assign yt_id = include.youtube_id | strip %}
+{% assign yt_title = include.title | default: "Watch Video on YouTube" %}
+{% assign yt_poster = include.poster %}
+{% assign yt_vtt = include.vtt %}
+{% assign yt_vertical = include.vertical | default: false %}
+{% assign yt_url = "https://youtu.be/" | append: yt_id %}
+{% if yt_vertical %}{% assign yt_url = "https://www.youtube.com/shorts/" | append: yt_id %}{% endif %}
+<div class="pvl-yt-facade{% if yt_vertical %} is-vertical{% endif %}" data-yt-id="{{ yt_id }}" data-yt-title="{{ yt_title | escape }}">
+  {% if yt_poster %}
+    <img src="{{ yt_poster | relative_url }}" alt="{{ yt_title | escape }} poster frame" loading="lazy" decoding="async" />
+  {% endif %}
+  <button type="button" class="pvl-yt-play" aria-label="Load YouTube player: {{ yt_title | escape }}">
+    <span class="pvl-yt-play-badge">&#9654; Play Video (YouTube)</span>
+  </button>
+</div>
+<p class="meta pvl-yt-links">
+  <a href="{{ yt_url }}" target="_blank" rel="noopener">Open directly on YouTube</a>
+  {% if yt_vtt %}
+    &middot; <a href="{{ yt_vtt | relative_url }}">Captions &amp; Transcript (.vtt)</a>
+  {% endif %}
+</p>

@@ -26,7 +26,8 @@ seasons:
         intent_signal: "Three Accounts Delta: Expected vs. Encoded vs. Observed Reality"
         companion_url: "https://panoramicviewlabs.github.io/4d-plus/"
         runnable_cmd: "open https://panoramicviewlabs.github.io/4d-plus/"
-        youtube_id: null
+        youtube_id: "0KNxXyQhVXo"
+        youtube_short_id: "-gMUwjIhuAo"
         local_video_16x9: "/assets/video/ep-01-4d-plus-perspective.mp4"
         local_video_9x16: "/assets/video/ep-01-4d-plus-perspective-short.mp4"
         local_poster: "/assets/video/ep-01-poster.png"
@@ -42,14 +43,15 @@ seasons:
 
       - id: "ep-02-with-vs-without-silent-drop"
         episode_number: 2
-        title: "With vs. Without Panoramic View: Catching the Silent 4% Drop"
+        title: "With vs. Without Panoramic View: Catching the Silent Drop"
         short_title: "HTTP 200 Lied: Catching an Open Ingress Seam"
         format_label: "16:9 Deep Dive + 9:16 Cut"
         duration_target: "5m / 50s"
         intent_signal: "v_boundary_pairs -> pair-case-drop | closed = false (Open Seam Amber Tell)"
         companion_url: "https://panoramicviewlabs.github.io/with-vs-without/"
         runnable_cmd: "open 'https://panoramicviewlabs.github.io/viewer/?preset=split-lens&filter=open'"
-        youtube_id: null
+        youtube_id: "iOYhciCR6uk"
+        youtube_short_id: "gq26xs1XHf8"
         local_video_16x9: "/assets/video/ep-02-silent-drop-16x9.mp4"
         local_video_9x16: "/assets/video/ep-02-silent-drop-short.mp4"
         local_poster: "/assets/video/ep-02-poster.png"

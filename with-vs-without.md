@@ -20,15 +20,9 @@ description: See side by side what standard OpenTelemetry catches alone versus h
 </section>
 
 <section class="video-stage" aria-labelledby="ep2-video-heading">
-  <h2 id="ep2-video-heading" style="margin-top:0;">Episode 2 Recording: Catching the Silent 4% Drop</h2>
-  <figure class="demo-video">
-    <video controls preload="metadata" playsinline poster="{{ '/assets/video/ep-02-poster.png' | relative_url }}">
-      <source src="{{ '/assets/video/ep-02-silent-drop-16x9.mp4' | relative_url }}" type="video/mp4">
-      <track kind="captions" src="{{ '/assets/video/ep-02-silent-drop-16x9.vtt' | relative_url }}" srclang="en" label="English captions" default>
-      Your browser does not support HTML5 video. <a href="{{ '/assets/video/ep-02-silent-drop-16x9.mp4' | relative_url }}">Download Episode 2 (MP4)</a>.
-    </video>
-    <figcaption class="meta">Episode 2 (16:9 Web Cut) · <a href="{{ '/assets/video/ep-02-silent-drop-short.mp4' | relative_url }}">Vertical 9:16 Short Cut (MP4)</a> · Narration by Mike Hall (synthesized voice).</figcaption>
-  </figure>
+  <h2 id="ep2-video-heading" style="margin-top:0;">Episode 2 Recording: Catching Silent HTTP 200 Drops</h2>
+  {% include youtube_embed.html youtube_id="iOYhciCR6uk" poster="/assets/video/ep-02-poster.png" vtt="/assets/video/ep-02-silent-drop-16x9.vtt" title="Ep 2: With vs. Without Panoramic View" %}
+  <p class="meta">Episode 2 (16:9 Web Cut) &middot; <a href="https://youtube.com/shorts/gq26xs1XHf8" target="_blank" rel="noopener">Watch 9:16 Short on YouTube</a> (<a href="{{ '/assets/video/ep-02-silent-drop-short.vtt' | relative_url }}">Transcript</a>) &middot; Narration by Mike Hall (synthesized voice).</p>
 </section>
 
 <figure class="diagram">

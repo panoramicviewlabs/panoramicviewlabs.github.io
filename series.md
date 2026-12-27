@@ -21,14 +21,8 @@ description: Run Season 1 walkthroughs pairing OpenTelemetry collectors, Jaeger 
 <section class="video-stage" aria-labelledby="concepts-demo-heading">
   <h2 id="concepts-demo-heading" style="margin-top:0;">Live Proof Demo: Concepts in Motion</h2>
   <p class="section-lead">Recorded directly from the live observability stack: operational vs. control cohort comparison, Z3 boundary proof checks, macOS <code>launchd</code> OTLP collector tap into Postgres views, and Groma/Graphify sensemaking.</p>
-  <figure class="demo-video">
-    <video controls preload="metadata" playsinline poster="{{ '/assets/video/pvl-concepts-demo-poster.png' | relative_url }}">
-      <source src="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}" type="video/mp4">
-      <track kind="captions" src="{{ '/assets/video/pvl-concepts-demo.vtt' | relative_url }}" srclang="en" label="English captions" default>
-      Your browser does not support HTML5 video. You can <a href="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}">download the demo MP4</a>.
-    </video>
-    <figcaption class="meta">Narration by Mike Hall (synthesized voice). Recorded via <code>scripts/record_concepts_demo.mjs</code> against live stack telemetry.</figcaption>
-  </figure>
+  {% include youtube_embed.html youtube_id="8f9sP3Lqa3E" poster="/assets/video/pvl-concepts-demo-poster.png" vtt="/assets/video/pvl-concepts-demo.vtt" title="Panoramic View Labs: Catching Silent HTTP 200 Drops (Live Stack Demo)" %}
+  <p class="meta">Narration by Mike Hall (synthesized voice). Recorded via <code>scripts/record_concepts_demo.mjs</code> against live stack telemetry.</p>
 </section>
 
 {% for season in c.seasons %}
@@ -55,18 +49,11 @@ description: Run Season 1 walkthroughs pairing OpenTelemetry collectors, Jaeger 
     <pre><code>{{ ep.runnable_cmd }}</code></pre>
     {% if ep.youtube_id %}
       <div style="margin:0.85rem 0;">
-        <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/{{ ep.youtube_id }}" title="{{ ep.title }}" loading="lazy" allowfullscreen style="max-width:100%; border:1px solid var(--border); border-radius:8px;"></iframe>
-      </div>
-    {% elsif ep.local_video_16x9 %}
-      <div style="margin:0.85rem 0;">
-        <figure class="demo-video">
-          <video controls preload="metadata" playsinline poster="{{ ep.local_poster | relative_url }}">
-            <source src="{{ ep.local_video_16x9 | relative_url }}" type="video/mp4">
-            <track kind="captions" src="{{ ep.local_video_16x9 | replace: '.mp4', '.vtt' | relative_url }}" srclang="en" label="English captions" default>
-            Your browser does not support HTML5 video. <a href="{{ ep.local_video_16x9 | relative_url }}">Download 16:9 Cut (MP4)</a>.
-          </video>
-          <figcaption class="meta">Recorded 16:9 episode · {% if ep.local_video_9x16 %}<a href="{{ ep.local_video_9x16 | relative_url }}">Vertical 9:16 Short Cut (MP4)</a> · {% endif %}Narration by Mike Hall (synthesized voice).</figcaption>
-        </figure>
+        {% assign ep_vtt = ep.local_video_16x9 | replace: '.mp4', '.vtt' %}
+        {% include youtube_embed.html youtube_id=ep.youtube_id poster=ep.local_poster vtt=ep_vtt title=ep.title %}
+        {% if ep.youtube_short_id %}
+          <p class="meta" style="margin-top:0.25rem;">9:16 Short Cut: <a href="https://youtube.com/shorts/{{ ep.youtube_short_id }}" target="_blank" rel="noopener">Watch on YouTube Shorts</a> &middot; <a href="{{ ep.local_video_9x16 | replace: '.mp4', '.vtt' | relative_url }}">Short Captions (.vtt)</a></p>
+        {% endif %}
       </div>
     {% endif %}
     <ul>
@@ -98,16 +85,13 @@ description: Run Season 1 walkthroughs pairing OpenTelemetry collectors, Jaeger 
     <p>{{ sh.summary }}</p>
     <p style="font-size:0.92rem;"><strong>Blinkenlight Signal:</strong> <code>{{ sh.intent_signal }}</code></p>
     <pre><code>{{ sh.runnable_cmd }}</code></pre>
-    {% if sh.local_video_9x16 %}
+    {% if sh.youtube_id %}
       <div style="margin:0.85rem 0;">
-        <figure class="demo-video">
-          <video class="is-vertical" controls preload="metadata" playsinline poster="{{ sh.local_poster | relative_url }}">
-            <source src="{{ sh.local_video_9x16 | relative_url }}" type="video/mp4">
-            <track kind="captions" src="{{ sh.local_video_9x16 | replace: '.mp4', '.vtt' | relative_url }}" srclang="en" label="English captions" default>
-            Your browser does not support HTML5 video. <a href="{{ sh.local_video_9x16 | relative_url }}">Download 9:16 Short (MP4)</a>.
-          </video>
-          <figcaption class="meta">Recorded 9:16 vertical Short · Narration by Mike Hall (synthesized voice){% if sh.youtube_id %} · <a href="https://youtube.com/shorts/{{ sh.youtube_id }}" target="_blank" rel="noopener">Watch on YouTube Shorts</a>{% endif %}.</figcaption>
-        </figure>
+        {% assign sh_vtt = sh.local_video_9x16 | replace: '.mp4', '.vtt' %}
+        {% include youtube_embed.html youtube_id=sh.youtube_id vertical=true poster=sh.local_poster vtt=sh_vtt title=sh.title %}
+        {% if sh.youtube_16x9_id %}
+          <p class="meta" style="margin-top:0.25rem;">16:9 Deep Dive: <a href="https://youtu.be/{{ sh.youtube_16x9_id }}" target="_blank" rel="noopener">Watch Full Walkthrough on YouTube</a></p>
+        {% endif %}
       </div>
     {% endif %}
     <ul>

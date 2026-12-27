@@ -61,14 +61,34 @@ description: Catch silent workflow failures that green HTTP 200 dashboards miss.
   <h2 id="video-proof-heading">Why HTTP 200 Can Still Mean Users Are Stuck (Live Demo)</h2>
   <p class="section-lead">Walk through a real failure pattern where dashboards stay green: browser cookies grow past 4 KB, proxy middleware drops the session before app error handlers run, and metrics show 0% 5xx errors while users vanish mid-checkout. Watch 1:1 start-to-finish pairing catch those unfinished flows in PostgreSQL while keeping synthetic test traffic separate.</p>
   <div class="video-stage">
-    <figure class="demo-video">
-      <video controls preload="metadata" playsinline poster="{{ '/assets/video/pvl-concepts-demo-poster.png' | relative_url }}">
-        <source src="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}" type="video/mp4">
-      <track kind="captions" src="{{ '/assets/video/pvl-concepts-demo.vtt' | relative_url }}" srclang="en" label="English captions" default>
-        Your browser does not support HTML5 video. <a href="{{ '/assets/video/pvl-concepts-demo.mp4' | relative_url }}">Download the demo video (MP4)</a>.
-      </video>
-      <figcaption class="meta">Recorded against live stack telemetry. Covers Split-Lens comparison, Z3 proofs, OpenTelemetry collector projection, and <a href="{{ '/series/' | relative_url }}">Season 1 runnable episodes</a>.</figcaption>
-    </figure>
+    {% include youtube_embed.html youtube_id="8f9sP3Lqa3E" poster="/assets/video/pvl-concepts-demo-poster.png" vtt="/assets/video/pvl-concepts-demo.vtt" title="Panoramic View Labs: Catching Silent HTTP 200 Drops (Live Stack Demo)" %}
+    <p class="meta">Recorded against live stack telemetry. Covers Split-Lens comparison, Z3 proofs, OpenTelemetry collector projection, and <a href="{{ '/series/' | relative_url }}">Season 1 runnable episodes</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="concrete-proof-heading">
+  <h2 id="concrete-proof-heading">30-Second Technical Proof &amp; Collector Bounds</h2>
+  <p class="section-lead">No proprietary agent required: standard OpenTelemetry boundary attributes query cleanly in SQL at runtime, while Z3 refutes missing state transitions in your workflow spec before deploy.</p>
+  <div class="cards cols-2">
+    <article class="card">
+      <p class="card-tag">Runtime SQL Check &middot; Observed Drops</p>
+      <h3>Catching What HTTP 200 Missed</h3>
+<pre><code>SELECT boundary_pair_id, is_closed, error_type
+FROM panoramic.v_boundary_pairs
+WHERE cohort = 'operational' AND NOT is_closed;</code></pre>
+      <p>Run the container-free lab locally in two commands (labelled clearly as synthetic fixture data alongside our real replay traces from Phalanx Duel and Chicago Code Camp):</p>
+<pre><code>git clone https://github.com/panoramicviewlabs/spec.git
+cd spec &amp;&amp; make proof-lab</code></pre>
+    </article>
+    <article class="card">
+      <p class="card-tag">Failure Modes &amp; Outage Memory Bounds</p>
+      <h3>What Happens Under a 50k req/s Outage?</h3>
+      <ul>
+        <li><strong>Bounded Tail Retention:</strong> Open boundary windows expire strictly at <code>deadline_ttl</code> into <code>TimeoutInterrupt</code> via dead-man sweeps so Collector RAM never grows unbounded during downstream brownouts.</li>
+        <li><strong>Cardinality Guardrails:</strong> High-cardinality IDs (<code>pair_id</code>, <code>journey_id</code>) live on trace/event rows in SQL, never as Prometheus metric labels.</li>
+        <li><strong>Honest Silence (<code>NoData</code>):</strong> Zero operational samples stay explicitly <code>NoData</code> instead of fake <code>0%</code> fault green cards, and <code>Z3</code> validates state specs offline rather than wrapping runtime error counts.</li>
+      </ul>
+    </article>
   </div>
 </section>
 

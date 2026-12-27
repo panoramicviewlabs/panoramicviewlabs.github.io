@@ -23,14 +23,8 @@ description: "Explore why outer-wheel head sampling hides fast inner failures du
 
 <section class="video-stage" aria-labelledby="mapper-video-heading" style="margin-block: 1.5rem;">
   <h2 id="mapper-video-heading" style="margin-top:0;">Walkthrough Short: Gear-Ratio Sampling, Feature Flags &amp; 4D Query Mapping</h2>
-  <figure class="demo-video">
-    <video class="is-vertical" controls preload="metadata" playsinline poster="{{ '/assets/video/short-4d-mapper-gear-sampling-poster.png' | relative_url }}">
-      <source src="{{ '/assets/video/short-4d-mapper-gear-sampling.mp4' | relative_url }}" type="video/mp4">
-      <track kind="captions" src="{{ '/assets/video/short-4d-mapper-gear-sampling.vtt' | relative_url }}" srclang="en" label="English captions" default>
-      Your browser does not support HTML5 video. <a href="{{ '/assets/video/short-4d-mapper-gear-sampling.mp4' | relative_url }}">Download 9:16 Short (MP4)</a>.
-    </video>
-    <figcaption class="meta">Recorded 9:16 vertical Short against live /mapper/ and /4d-plus/ (53 production nodes streamed over loopback CORS) · Narration by Mike Hall (synthesized voice).</figcaption>
-  </figure>
+  {% include youtube_embed.html youtube_id="vKjnwm0H7AI" vertical=true poster="/assets/video/short-4d-mapper-gear-sampling-poster.png" vtt="/assets/video/short-4d-mapper-gear-sampling.vtt" title="Why Outer Sampling Hides Inner-Worker Faults (4D Mapper) #Shorts" %}
+  <p class="meta">Recorded 9:16 vertical Short against live /mapper/ and /4d-plus/ (53 production nodes streamed over loopback CORS) &middot; Narration by Mike Hall (synthesized voice).</p>
 </section>
 
 <section id="untangling-concepts" aria-labelledby="untangle-heading">

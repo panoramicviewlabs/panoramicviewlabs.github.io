@@ -48,7 +48,7 @@ cards:
     invariant: "Compare declared states against observed boundary egress outcomes before changing configuration."
     trap: "Mistaking cynical resignation ('it works as coded') for a license to skip fixing broken contracts."
     syllabus_url: "/concepts/#cluster-paradoxes"
-    video_url: "/assets/video/ep-02-silent-drop-short.mp4"
+    video_url: "https://www.youtube.com/shorts/gq26xs1XHf8"
 
   - number: 2
     id: "law-02"
@@ -65,7 +65,7 @@ cards:
     invariant: "Verify every request or action crosses a named ingress seam and closes at an explicit egress seam."
     trap: "Treating arbitrary wrapper classes as seams when callers still bypass them through shared globals."
     syllabus_url: "/concepts/#cluster-seams"
-    video_url: "/assets/video/ep-01-4d-plus-perspective-short.mp4"
+    video_url: "https://www.youtube.com/shorts/-gMUwjIhuAo"
 
   - number: 3
     id: "law-03"
@@ -114,7 +114,7 @@ cards:
     invariant: "Assert Ingress == ClosedEgress + ClosedError + TimeoutInterrupt with sequence_order preserved."
     trap: "Sampling away 99% of ingress traces at the head before knowing whether their egress spans closed."
     syllabus_url: "/experiments/"
-    video_url: "/assets/video/ep-02-silent-drop-short.mp4"
+    video_url: "https://www.youtube.com/shorts/gq26xs1XHf8"
 
   - number: 6
     id: "law-06"
@@ -211,7 +211,7 @@ cards:
     invariant: "Maintain effective_rate > 0 and quota >= 1 on error, held, deferred, and boundary-outlier buckets."
     trap: "Confusing high average throughput with health; inner-gear tooth skips hide inside smooth outer rotation."
     syllabus_url: "/mapper/"
-    video_url: "/assets/video/short-4d-mapper-gear-sampling.mp4"
+    video_url: "https://www.youtube.com/shorts/vKjnwm0H7AI"
 
   - number: 12
     id: "law-12"
@@ -404,7 +404,7 @@ cards:
     invariant: "Prefer failing deterministic gates over prose instructions agents must remember across turns."
     trap: "Treating prose skill files as guarantees; prose guides judgment, code enforces boundaries."
     syllabus_url: "/sensemaking/"
-    video_url: "/assets/video/short-ruby2shell-commit-diff.mp4"
+    video_url: "https://www.youtube.com/shorts/qgSSou6a3wQ"
 
   - number: 24
     id: "law-24"

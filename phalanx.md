@@ -26,14 +26,8 @@ description: "Watch telemetry pulse across Phalanx Duel's 4 layers to derive pla
 <section class="video-stage" aria-labelledby="phalanx-video-heading">
   <h2 id="phalanx-video-heading" style="margin-top:0;">Video Walkthrough: Deriving a Phalanx Duel Board From Layer Telemetry</h2>
   <p class="section-lead">Follow a live playthrough from blank `2x4` silhouettes through MCTS bot decisions, gate interrupts, combat cascade overflow, and 682 folded real MatchActor records.</p>
-  <figure class="demo-video">
-    <video controls preload="metadata" playsinline poster="{{ '/assets/video/phalanx-duel-layer-telemetry-poster.png' | relative_url }}">
-      <source src="{{ '/assets/video/phalanx-duel-layer-telemetry-16x9.mp4' | relative_url }}" type="video/mp4">
-      <track kind="captions" src="{{ '/assets/video/phalanx-duel-layer-telemetry-16x9.vtt' | relative_url }}" srclang="en" label="English captions" default>
-      Your browser does not support HTML5 video. <a href="{{ '/assets/video/phalanx-duel-layer-telemetry-16x9.mp4' | relative_url }}">Download 16:9 Walkthrough (MP4)</a>.
-    </video>
-    <figcaption class="meta">16:9 Deep Dive (56s) · <a href="https://youtu.be/PY3MDLjjV0A" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://youtube.com/shorts/zmAAIAcNEX8" target="_blank" rel="noopener">Watch 9:16 Short</a> (<a href="{{ '/assets/video/short-phalanx-duel-board-derived-9x16.mp4' | relative_url }}">MP4</a>) · <a href="https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html" target="_blank" rel="noopener">Companion Essay on just3ws.com</a> · Narration by Mike Hall (synthesized voice).</figcaption>
-  </figure>
+  {% include youtube_embed.html youtube_id="PY3MDLjjV0A" poster="/assets/video/phalanx-duel-layer-telemetry-poster.png" vtt="/assets/video/phalanx-duel-layer-telemetry-16x9.vtt" title="Deriving a Game Board & MCTS Bot Decisions Purely From Layer Telemetry (Phalanx Duel)" %}
+  <p class="meta">16:9 Deep Dive (56s) &middot; <a href="https://youtube.com/shorts/zmAAIAcNEX8" target="_blank" rel="noopener">Watch 9:16 Short on YouTube</a> (<a href="{{ '/assets/video/short-phalanx-duel-board-derived-9x16.vtt' | relative_url }}">Transcript</a>) &middot; <a href="https://www.just3ws.com/2026/12/23/deriving-a-game-board-and-bot-decisions-from-layer-telemetry.html" target="_blank" rel="noopener">Companion Essay on just3ws.com</a> &middot; Narration by Mike Hall (synthesized voice).</p>
 </section>
 
 <section aria-labelledby="phalanx-how-heading">

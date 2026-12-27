@@ -80,11 +80,11 @@
           {
             "@type": "VideoObject",
             "@id": "https://panoramicviewlabs.github.io/#concepts-demo-video",
-            "name": "Panoramic View Labs Concepts Demo: Catching Silent 4% Failures",
+            "name": "Panoramic View Labs Concepts Demo: Catching Silent HTTP 200 Drops",
             "description": "Recorded walkthrough from the live observability stack showing operational vs. control cohort comparison, Z3 flow proofs, OpenTelemetry collector projection into PostgreSQL, and AI sensemaking.",
             "thumbnailUrl": "https://panoramicviewlabs.github.io/assets/video/pvl-concepts-demo-poster.png",
-            "contentUrl": "https://panoramicviewlabs.github.io/assets/video/pvl-concepts-demo.mp4",
-            "embedUrl": "https://panoramicviewlabs.github.io/series/",
+            "contentUrl": "https://www.youtube.com/watch?v=8f9sP3Lqa3E",
+            "embedUrl": "https://www.youtube-nocookie.com/embed/8f9sP3Lqa3E",
             "uploadDate": "2026-12-22"
           }
           {% endif %}
@@ -214,6 +214,22 @@
     </footer>
 
     <script>
+      document.addEventListener("click", function (ev) {
+        var trigger = ev.target.closest(".pvl-yt-facade .pvl-yt-play");
+        if (!trigger) return;
+        var host = trigger.closest(".pvl-yt-facade");
+        var id = host && host.getAttribute("data-yt-id");
+        if (!id) return;
+        var title = host.getAttribute("data-yt-title") || "YouTube video player";
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+        iframe.title = title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        host.innerHTML = "";
+        host.appendChild(iframe);
+        host.classList.add("is-loaded");
+      });
       if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
         const s = document.createElement("script");
         s.src = "https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js";

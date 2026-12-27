@@ -93,13 +93,7 @@ image: /assets/images/pvl-og-card.png
   <h2 id="ep1-watch-heading">Episode 1 Video: From Scattered Logs &amp; AOP Seams to a 4D+ Map</h2>
   <p class="section-lead">Recorded directly against live <code>panoramicviewlabs/spec</code> verification tools and interactive portal views.</p>
   <div class="video-stage">
-    <figure class="demo-video">
-      <video controls preload="metadata" playsinline poster="{{ '/assets/video/ep-01-poster.png' | relative_url }}">
-        <source src="{{ '/assets/video/ep-01-4d-plus-perspective.mp4' | relative_url }}" type="video/mp4">
-        <track kind="captions" src="{{ '/assets/video/ep-01-4d-plus-perspective.vtt' | relative_url }}" srclang="en" label="English captions" default>
-        Your browser does not support HTML5 video. <a href="{{ '/assets/video/ep-01-4d-plus-perspective.mp4' | relative_url }}">Download Episode 1 (MP4)</a>.
-      </video>
-      <figcaption class="meta">Episode 1 (16:9 Web Cut) · Vertical Short also available: <a href="{{ '/assets/video/ep-01-4d-plus-perspective-short.mp4' | relative_url }}">9:16 Short Cut (MP4)</a> · Narration by Mike Hall (synthesized voice).</figcaption>
-    </figure>
+    {% include youtube_embed.html youtube_id="0KNxXyQhVXo" poster="/assets/video/ep-01-poster.png" vtt="/assets/video/ep-01-4d-plus-perspective.vtt" title="Ep 1: From Scattered Logs & AOP Seams to a 4D+ Map" %}
+    <p class="meta">Episode 1 (16:9 Web Cut) &middot; <a href="https://youtube.com/shorts/-gMUwjIhuAo" target="_blank" rel="noopener">Watch 9:16 Short on YouTube</a> (<a href="{{ '/assets/video/ep-01-4d-plus-perspective-short.vtt' | relative_url }}">Transcript</a>) &middot; Narration by Mike Hall (synthesized voice).</p>
   </div>
 </section>
