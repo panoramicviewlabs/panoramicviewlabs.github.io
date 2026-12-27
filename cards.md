@@ -57,6 +57,10 @@ image_alt: "Laws of Software Engineering in a Flash: 52 two-sided engineering la
   </div>
 
   <div id="pvlCardsGrid" class="pvl-cards-grid" hidden></div>
+
+  <p class="meta" style="margin-top:1.5rem;">
+    Format inspired by <a href="https://agileinaflash.blogspot.com/" target="_blank" rel="noopener"><em>Agile in a Flash</em></a> by <a href="https://www.langrsoft.com/2009/02/04/agile-in-a-flash/" target="_blank" rel="noopener">Jeff Langr</a> and <a href="https://agileotter.dev/posts/2011-01-20-agile-in-flash.html" target="_blank" rel="noopener">Tim Ottinger</a>. Get the original deck at <a href="https://pragprog.com/titles/olag/agile-in-a-flash/" target="_blank" rel="noopener">The Pragmatic Bookshelf</a>, <a href="https://bookshop.org/a/2696/9781934356715" target="_blank" rel="noopener">Bookshop.org</a>, or <a href="https://www.amazon.com/Agile-Flash-Speed-Learning-Software-Development/dp/1934356719" target="_blank" rel="noopener">Amazon</a>.
+  </p>
 </section>
 
 <script type="application/json" id="pvl-laws-deck-data">
