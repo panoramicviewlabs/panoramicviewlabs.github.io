@@ -8,7 +8,7 @@ description: Catch silent workflow failures that green HTTP 200 dashboards miss.
   <div class="hero-split">
     <div>
       <p class="eyebrow">Split-Lens System Visibility</p>
-      <h1>Your dashboard is green. <span class="headline-ember">Four percent of users are stuck.</span></h1>
+      <h1>Your dashboard is green. <span class="headline-ember">Users are still getting stuck.</span></h1>
       <p class="lede">Gateway charts keep showing HTTP 200 while real requests quietly stall in dropped cookies, full queues, and background retries. Panoramic View Labs pairs every workflow start with its verified finish so silent failures glow before support tickets arrive.</p>
       <div class="cta-row">
         <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">See the Proof (3 Min)</a>
@@ -40,7 +40,7 @@ description: Catch silent workflow failures that green HTTP 200 dashboards miss.
         <a class="lens-pane lens-daylight" href="{{ '/viewer/?preset=split-lens&filter=all' | relative_url }}" style="display:block; color:inherit; text-decoration:none;">
           <div class="lens-label">Daylight Dashboard</div>
           <div class="lens-metric">HTTP 200 · Green</div>
-          <p class="lens-detail">Requests look healthy at the gateway. Stock alerts stay quiet while 4% of sessions disappear upstream.</p>
+          <p class="lens-detail">Requests look healthy at the gateway. Stock alerts stay quiet while real sessions vanish upstream.</p>
         </a>
         <a class="lens-pane lens-spectral" href="{{ '/viewer/?preset=split-lens&filter=open' | relative_url }}" style="display:block; color:inherit; text-decoration:none;">
           <div class="lens-label">Spectral Proof</div>
@@ -59,7 +59,7 @@ description: Catch silent workflow failures that green HTTP 200 dashboards miss.
 
 <section aria-labelledby="video-proof-heading">
   <h2 id="video-proof-heading">Why HTTP 200 Can Still Mean Users Are Stuck (Live Demo)</h2>
-  <p class="section-lead">Walk through a concrete failure mode where dashboards stay green: browser cookies grow past 4 KB, proxy middleware discards the session before error handlers run, and metrics report 0% 5xx errors while ~4% of users vanish mid-checkout. Watch 1:1 start-to-finish pairing catch that hole in PostgreSQL while keeping synthetic test traffic separate.</p>
+  <p class="section-lead">Walk through a real failure pattern where dashboards stay green: browser cookies grow past 4 KB, proxy middleware drops the session before app error handlers run, and metrics show 0% 5xx errors while users vanish mid-checkout. Watch 1:1 start-to-finish pairing catch those unfinished flows in PostgreSQL while keeping synthetic test traffic separate.</p>
   <div class="video-stage">
     <figure class="demo-video">
       <video controls preload="metadata" playsinline poster="{{ '/assets/video/pvl-concepts-demo-poster.png' | relative_url }}">
