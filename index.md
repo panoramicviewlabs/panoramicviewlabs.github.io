@@ -58,8 +58,8 @@ description: Catch silent workflow failures that green HTTP 200 dashboards miss.
 </section>
 
 <section aria-labelledby="video-proof-heading">
-  <h2 id="video-proof-heading">See a Quiet 4% Drop Expose Itself</h2>
-  <p class="section-lead">Recorded directly against a live stack: watch a silent 4 KB cookie-overflow drop get isolated from test traffic, checked with Z3 math, and surfaced in PostgreSQL without rewriting app SDKs.</p>
+  <h2 id="video-proof-heading">Why HTTP 200 Can Still Mean Users Are Stuck (Live Demo)</h2>
+  <p class="section-lead">Walk through a concrete failure mode where dashboards stay green: browser cookies grow past 4 KB, proxy middleware discards the session before error handlers run, and metrics report 0% 5xx errors while ~4% of users vanish mid-checkout. Watch 1:1 start-to-finish pairing catch that hole in PostgreSQL while keeping synthetic test traffic separate.</p>
   <div class="video-stage">
     <figure class="demo-video">
       <video controls preload="metadata" playsinline poster="{{ '/assets/video/pvl-concepts-demo-poster.png' | relative_url }}">
@@ -111,6 +111,11 @@ description: Catch silent workflow failures that green HTTP 200 dashboards miss.
       <p class="card-tag">For Engineers &amp; Agents</p>
       <h3><a href="{{ '/developers/' | relative_url }}">Install Pavel &amp; Polyglot Contracts</a></h3>
       <p>Add our agent skills via <code>npx skills add panoramicviewlabs/spec</code> or inspect the 6 open repositories and Draft 2020-12 schemas.</p>
+    </article>
+    <article class="card">
+      <p class="card-tag">52-Card Practitioner Deck</p>
+      <h3><a href="{{ '/cards/' | relative_url }}">Laws of Software Engineering in a Flash</a></h3>
+      <p>Flip through 52 Agile-in-a-Flash style index cards (Conway, Goodhart, Nyquist, Little's Law, POSIWID), export Anki TSV, or download the duplex 3x5 printable PDF.</p>
     </article>
   </div>
 </section>
