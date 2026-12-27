@@ -75,7 +75,7 @@ npx skills add panoramicviewlabs/spec
       </tr>
       <tr>
         <td><strong>Pavel</strong> (<code>PVL</code>)</td>
-        <td>Runtime cohorts (<code>control</code> vs. <code>operational</code>), 4% drops, diffs</td>
+        <td>Runtime cohorts (<code>control</code> vs. <code>operational</code>), silent HTTP-200 drops, diffs</td>
         <td>Confusing small or skewed samples with structural truth</td>
         <td><strong>Adversarial Skeptic</strong>, <strong>System Cartographer</strong></td>
       </tr>

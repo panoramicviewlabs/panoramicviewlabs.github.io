@@ -61,6 +61,16 @@ const CARDS = [
     pills: ["npx skills add", "6 Languages", "Draft 2020-12"],
     readout: "panoramicviewlabs/spec · v0.1.0",
   },
+  {
+    out: "assets/images/og-cards.png",
+    eyebrow: "52-Card Deck · Laws in a Flash",
+    titleTop: "52 Laws. Runtime",
+    titleAccent: "Tells & Proofs.",
+    sub: "Every engineering law compressed into a two-sided card: Front maxim and Back runtime tell, counter-move, and binary invariant.",
+    pills: ["52 Cards · 5 Axes", "18-Pg Duplex PDF", "Anki TSV + Shorts"],
+    readout: "panoramicviewlabs.github.io/cards/",
+    flashcardPreview: true,
+  },
 ];
 
 function escHtml(s) {
@@ -115,10 +125,42 @@ function buildHtml(card, avatarB64) {
     box-shadow: 0 0 60px rgba(241, 122, 54, 0.28), 0 24px 64px rgba(0, 0, 0, 0.65);
   }
   .emblem { display: block; width: 316px; height: 316px; border-radius: 999px; object-fit: cover; }
+  .readout-row { display: flex; align-items: center; gap: 12px; }
   .readout {
     font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; color: #dfc178;
     background: rgba(13, 11, 20, 0.85); border: 1px solid rgba(223, 193, 120, 0.35);
     padding: 8px 16px; border-radius: 999px; letter-spacing: 0.04em;
+  }
+  .deck-stack { position: relative; width: 410px; height: 372px; }
+  .index-card {
+    position: absolute; width: 372px; border-radius: 16px; padding: 17px 20px;
+    border: 1.5px solid rgba(223, 193, 120, 0.55);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+  }
+  .index-card.front {
+    top: 4px; left: 0; background: #1d192b; transform: rotate(-1.4deg); z-index: 2;
+  }
+  .index-card.back {
+    top: 176px; left: 32px; background: #14111e; transform: rotate(1.6deg); z-index: 1;
+    border-color: rgba(241, 122, 54, 0.55);
+  }
+  .card-tag {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.1em; color: #dfc178;
+    border-bottom: 1px solid rgba(223, 193, 120, 0.25); padding-bottom: 7px; margin-bottom: 10px;
+  }
+  .card-tag.back-tag { color: #f59e6c; border-bottom-color: rgba(241, 122, 54, 0.3); }
+  .card-title { font-size: 21px; font-weight: 800; color: #f8f4ea; margin-bottom: 6px; }
+  .card-copy { font-size: 14.5px; line-height: 1.38; color: #cfc8d8; }
+  .card-check {
+    margin-top: 10px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px;
+    color: #9ce6b0; background: rgba(156, 230, 176, 0.08);
+    border: 1px solid rgba(156, 230, 176, 0.32); padding: 6px 10px; border-radius: 8px;
+  }
+  .mini-avatar {
+    width: 36px; height: 36px; flex: 0 0 auto;
+    border-radius: 999px; border: 1.5px solid #dfc178; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
   }
 </style></head>
 <body><div class="frame"><div class="meridian"></div>
@@ -129,8 +171,25 @@ function buildHtml(card, avatarB64) {
     <div class="pills">${card.pills.map((p) => `<span class="pill">${escHtml(p)}</span>`).join("")}</div>
   </div>
   <div class="emblem-col">
+    ${card.flashcardPreview ? `
+    <div class="deck-stack">
+      <div class="index-card front">
+        <div class="card-tag"><span>FRONT · LAW #15</span><span>FLASH DECK</span></div>
+        <div class="card-title">Conway's Law</div>
+        <div class="card-copy">Systems copy the communication paths of the teams that build them.</div>
+      </div>
+      <div class="index-card back">
+        <div class="card-tag back-tag"><span>BACK · CONFORMANCE</span><span>AXIS: BOUNDARY</span></div>
+        <div class="card-copy">Watch cross-team handoff latency &amp; duplicate glue matching org chart splits.</div>
+        <div class="card-check">gate: boundary_pair_closed == 1</div>
+      </div>
+    </div>
+    <div class="readout-row">
+      <img class="mini-avatar" src="data:image/png;base64,${avatarB64}" alt="" />
+      <div class="readout">${escHtml(card.readout)}</div>
+    </div>` : `
     <div class="emblem-ring"><img class="emblem" src="data:image/png;base64,${avatarB64}" alt="" /></div>
-    <div class="readout">${escHtml(card.readout)}</div>
+    <div class="readout">${escHtml(card.readout)}</div>`}
   </div>
 </div></body></html>`;
 }

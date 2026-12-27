@@ -10,7 +10,7 @@ image: /assets/images/og-thesis.png
   <h1>More logs do not stop silent failures.</h1>
   <p class="lede">Teams pay per gigabyte to store millions of green HTTP 200 metrics and raw log lines, then burn frontier AI tokens asking chatbots to guess what broke. Quiet workflow drops still go unnoticed because nothing ties each started customer flow to a verified completion.</p>
   <div class="cta-row">
-    <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">See the 4% Failure Demo</a>
+    <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">See the Silent Drop Proof</a>
     <a class="btn" href="{{ '/learn/' | relative_url }}">Start the Learner Path</a>
     <a class="btn" href="{{ '/developers/' | relative_url }}">Clone &amp; Run Spec</a>
   </div>
@@ -85,5 +85,6 @@ image: /assets/images/og-thesis.png
   <pre><code>git clone https://github.com/panoramicviewlabs/spec.git &amp;&amp; cd spec
 make proof-lab
 make validate</code></pre>
+  <p>Want the craftsman backstory behind why this favors pocket decks and SQL seams over heavyweight vendor suites? Read the <a href="{{ '/lineage/' | relative_url }}">Lineage &amp; Heritage Index</a> or flip through <a href="{{ '/cards/' | relative_url }}">Laws of Software Engineering in a Flash</a>.</p>
   <p><a href="{{ '/livestream/' | relative_url }}">Read the 90-Minute Livestream &amp; Rewatch Masterclass Script →</a></p>
 </section>

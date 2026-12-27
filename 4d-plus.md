@@ -37,7 +37,7 @@ image: /assets/images/pvl-og-card.png
     <article class="card">
       <p class="card-tag">1D &amp; 2D · Conventional Telemetry</p>
       <h3>Aggregates &amp; Log Tails</h3>
-      <p>Plots request counts, CPU, or error percentages over wall-clock time. Sees explicit HTTP 500 crashes, misses silent 4% drops where gateway headers flushed HTTP 200 cleanly.</p>
+      <p>Plots request counts, CPU, or error percentages over wall-clock time. Sees explicit HTTP 500 crashes, misses silent request drops where gateway headers flushed HTTP 200 cleanly.</p>
     </article>
     <article class="card">
       <p class="card-tag">3D · Spatial System Topology</p>

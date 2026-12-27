@@ -15,7 +15,24 @@ image: /assets/images/og-learn.png
     <a class="btn primary" href="{{ '/concepts/' | relative_url }}">Concepts &amp; Definitions Matrix</a>
     <a class="btn" href="{{ '/learn/' | relative_url }}">Start the 4-Step Learner Path</a>
     <a class="btn" href="{{ '/phalanx/' | relative_url }}">Open Phalanx Layer Telemetry</a>
-    <a class="btn" href="{{ '/with-vs-without/' | relative_url }}">See the 4% Drop Proof</a>
+    <a class="btn" href="{{ '/with-vs-without/' | relative_url }}">See the Silent Drop Proof</a>
+  </div>
+</section>
+
+<section aria-labelledby="craft-origin">
+  <h2 id="craft-origin">0. Before OpenTelemetry: Shop Floor, Expo Window &amp; First Snapshots</h2>
+  <p class="section-lead">Panoramic View started on working floors where stalled work shows up immediately in real life.</p>
+  <div class="cards cols-2">
+    <article class="card">
+      <p class="card-tag">1990s Shop Floor &amp; Pass Window</p>
+      <h3>Approach 97 Dispatch &amp; the Orland Park Expo Rail</h3>
+      <p>Between truck tire work, an Approach 97 SQL tracker turned freight distance, fuel taxes, and state rules into legible dispatch decisions. At a 1990s Orland Park Red Lobster pass window, expediting taught the same lesson under heat lamps: four finished plates still fail the table if one dropped side order disappears between prep and the pass.</p>
+    </article>
+    <article class="card">
+      <p class="card-tag">2009 Snapshots, Libertyville &amp; SCMC</p>
+      <h3>Point-in-Time State, Ruby Fridays &amp; Humane Handoffs</h3>
+      <p>Building <a href="https://www.just3ws.com/2009/12/02/the-poor-developer-s-object-datastore-iteration-000.html" target="_blank" rel="noopener">The Poor Developer's Object DataStore</a>, debugging remote Victoria Police rollouts by webcam, gathering at Libertyville Ruby Fridays while <em>melodysheep</em> played Carl Sagan's <em>A Glorious Dawn</em>, and later learning from SCMC burnout all converged on one rule: build visible handoffs before overload becomes an emergency. Read the full origin essay in <a href="https://www.just3ws.com/2026/09/02/the-long-way-back-to-here.html" target="_blank" rel="noopener">The Long Way Back to Here</a>.</p>
+    </article>
   </div>
 </section>
 

@@ -173,6 +173,23 @@ cd spec &amp;&amp; make proof-lab</code></pre>
   </div>
 </section>
 
+<section aria-labelledby="builder-stand-heading">
+  <h2 id="builder-stand-heading">Built by Mike Hall (<code>just3ws</code>) &middot; Why This Exists</h2>
+  <p class="section-lead">I built Panoramic View Labs because silent workflow failures do not care how green your gateway dashboard looks. Twenty-five years of writing dispatch SQL in a truck shop, expediting Friday rushes at an Orland Park pass window, debugging cross-ocean <code>.NET</code> and Rails rollouts, and co-founding Software Craftsmanship McHenry County went into one practical rule: speed without legible boundaries breeds silent drops.</p>
+  <div class="cards cols-2">
+    <article class="card">
+      <p class="card-tag">The Craftsman Stance</p>
+      <h3>Human judgment stays in the driver's seat</h3>
+      <p>Every tool here, from zero-SDK collector rules to Z3 proofs and the 52-card <a href="{{ '/cards/' | relative_url }}">Laws in a Flash</a> deck, follows one rule: make what the system actually does visible enough for one working engineer to verify without trusting black-box hype. Read the origin trail in <a href="{{ '/lineage/' | relative_url }}">Lineage</a> or <a href="https://www.just3ws.com/2026/09/02/the-long-way-back-to-here.html" target="_blank" rel="noopener">The Long Way Back to Here</a>.</p>
+    </article>
+    <article class="card">
+      <p class="card-tag">Open Invitation</p>
+      <h3>Bring your own stubborn boundary</h3>
+      <p>Pick a card from <a href="{{ '/cards/' | relative_url }}">/cards/</a>, put it next to a production failure or stubborn handoff on your team, and compare notes. Reach me at <a href="mailto:mike@just3ws.com">mike@just3ws.com</a> or pull up a chair during a live <a href="https://www.youtube.com/@just3ws" target="_blank" rel="noopener">Studio Workbench</a> session.</p>
+    </article>
+  </div>
+</section>
+
 <section aria-labelledby="roadmap-heading">
   <h2 id="roadmap-heading">Execution Roadmap (DAG)</h2>
   <p class="section-lead">Every milestone builds sequentially from shared schemas and language bindings toward live OTel proofs and ecosystem automation.</p>

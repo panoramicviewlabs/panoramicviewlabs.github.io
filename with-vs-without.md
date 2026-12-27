@@ -1,7 +1,7 @@
 ---
 layout: default
 title: With vs. Without Panoramic View
-description: See side by side what standard OpenTelemetry catches alone versus how 1:1 boundary pairs, cohort isolation, and Z3 proofs expose silent 4% drops.
+description: See side by side what standard OpenTelemetry catches alone versus how 1:1 boundary pairs, cohort isolation, and Z3 proofs expose silent HTTP-200 drops.
 ---
 
 {% include view_nav.html %}

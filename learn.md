@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Learner Guide: Catch Silent Drops Fast"
-description: "Follow a 4-step path from spotting your first silent 4% drop in the browser to running Zero-SDK OpenTelemetry recipes and the 90-minute lab."
+description: "Follow a 4-step path from spotting your first silent HTTP-200 drop in the browser to running Zero-SDK OpenTelemetry recipes and the 90-minute lab."
 image: /assets/images/og-learn.png
 ---
 
@@ -10,7 +10,7 @@ image: /assets/images/og-learn.png
   <h1>Learn observability by catching one real drop first.</h1>
   <p class="lede">You do not need Kubernetes, vendor trials, or heavy agents to get started. Inspect a real silent failure right in your browser, prove it locally in two commands, and pick up extra depth at your own pace.</p>
   <div class="cta-row">
-    <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">Step 1: See the 4% Drop</a>
+    <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">Step 1: See the Silent Drop</a>
     <a class="btn" href="{{ '/syllabus/' | relative_url }}">8-Module Keyed Syllabus &amp; Graph</a>
     <a class="btn" href="{{ '/cards/' | relative_url }}">Laws in a Flash (52 Cards)</a>
     <a class="btn" href="{{ '/livestream/' | relative_url }}">90-Min Masterclass Script</a>

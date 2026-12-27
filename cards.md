@@ -2,7 +2,8 @@
 layout: default
 title: "Laws of Software Engineering in a Flash (52-Card Deck)"
 description: "An interactive, printable 52-card Agile-in-a-Flash style deck uniting software engineering laws, runtime tells, deterministic checks, and companion concept shorts."
-image: /assets/images/og-learn.png
+image: /assets/images/og-cards.png
+image_alt: "Laws of Software Engineering in a Flash: 52 two-sided engineering law flashcards showing front maxims, back runtime tells, binary invariants, and printable PDF export."
 ---
 
 {% assign deck = site.data.laws_deck %}
