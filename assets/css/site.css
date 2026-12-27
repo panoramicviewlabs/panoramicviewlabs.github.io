@@ -1881,3 +1881,60 @@ summary:hover { color: var(--gold); }
 .pvl-yt-links {
   margin-top: 0.55rem;
 }
+.pvl-tracks-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: 1.5rem 2.5rem;
+}
+.pvl-track-card {
+  display: grid;
+  gap: 0.9rem;
+}
+.pvl-track-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.pvl-track-num {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  border: 1px solid var(--border);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.pvl-track-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.pvl-track-meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.pvl-track-poster {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  display: block;
+}
+.pvl-track-audio {
+  width: 100%;
+}
+.pvl-track-lyrics summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--cyan);
+}
+.pvl-track-lyrics p {
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+}
+.pvl-track-chain {
+  color: var(--muted);
+}

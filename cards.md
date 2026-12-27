@@ -17,6 +17,7 @@ image_alt: "Laws of Software Engineering in a Flash: 52 two-sided engineering la
   <div class="cta-row">
     <a class="btn primary" href="{{ deck.pdf_url | relative_url }}" download>Download Duplex Printable PDF (52 Cards)</a>
     <button type="button" class="btn" id="pvlExportAnkiBtn">Export Anki / Quizlet TSV</button>
+    <a class="btn" href="{{ '/tracks/' | relative_url }}">Laws Audio Tracks</a>
     <a class="btn" href="{{ '/syllabus/' | relative_url }}">8-Module Keyed Syllabus</a>
     <a class="btn" href="{{ '/concepts/' | relative_url }}">41 Clustered Concepts</a>
   </div>
