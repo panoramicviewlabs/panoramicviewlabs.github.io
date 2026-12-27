@@ -53,6 +53,7 @@ REQUIRED_OUTPUTS = [
     "assets/data/ccs-recovery-bundle.json",
     "assets/diagrams/ccs-recovery-map.svg",
     "assets/images/pvl-og-card.png",
+    "assets/images/og-cards.png",
     "assets/images/og-learn.png",
     "assets/images/og-thesis.png",
     "assets/images/og-livestream.png",
@@ -187,6 +188,31 @@ def main() -> int:
         for e in corpus.get("edges", []):
             if e["source"] not in c_keys or e["target"] not in c_keys:
                 errors.append(f"syllabus/corpus.json: broken edge {e}")
+
+    cards_file = SITE / "cards/index.html"
+    if cards_file.is_file():
+        import json
+        import re
+
+        cards_html = cards_file.read_text(encoding="utf-8")
+        m = re.search(r'<script type="application/json" id="pvl-laws-deck-data">\s*(.*?)\s*</script>', cards_html, re.S)
+        if not m:
+            errors.append("cards/index.html: missing embedded #pvl-laws-deck-data JSON")
+        else:
+            deck = json.loads(m.group(1))
+            deck_cards = deck.get("cards", [])
+            if len(deck_cards) != 52:
+                errors.append(f"cards/index.html: expected 52 cards, found {len(deck_cards)}")
+            for card in deck_cards:
+                cid = card.get("id", "unknown")
+                surl = card.get("syllabus_url", "")
+                target = resolve_local_ref(surl)
+                if target is None or not target.exists():
+                    errors.append(f"cards/index.html ({cid}): broken syllabus_url '{surl}' -> {target}")
+                for key, val in card.items():
+                    joined = " ".join(val) if isinstance(val, list) else str(val or "")
+                    if "`" in joined or "\u2014" in joined or " -- " in joined:
+                        errors.append(f"cards/index.html ({cid}.{key}): disallowed markdown/em-dash token in card prose")
 
     if errors:
         for e in errors:

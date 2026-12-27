@@ -81,13 +81,14 @@
         .map(function (t) { return "<li>" + esc(t) + "</li>"; })
         .join("");
 
+      var shortLink = card.video_url
+        ? ' &middot; <a class="pvl-card-link" href="' + esc(card.video_url) + '" target="_blank" rel="noopener">Watch Short</a>'
+        : "";
+
       var linksHtml =
         '<a class="pvl-card-link" href="' + esc(card.syllabus_url || "/syllabus/") + '">Syllabus</a>' +
-        ' &middot; <a class="pvl-card-link" href="#' + esc(card.id) + '">Permalink</a>';
-      if (card.video_url) {
-        linksHtml +=
-          ' &middot; <a class="pvl-card-link" href="' + esc(card.video_url) + '">Watch Short</a>';
-      }
+        ' &middot; <a class="pvl-card-link" href="#' + esc(card.id) + '">Permalink</a>' +
+        shortLink;
 
       var frontBody =
         '<div class="pvl-fc-face pvl-fc-front">' +
@@ -99,7 +100,7 @@
           '<p class="pvl-fc-attr">' + esc(card.attribution) + "</p>" +
           '<p class="pvl-fc-maxim">' + esc(card.maxim) + "</p>" +
           '<div class="pvl-fc-tension"><strong>Field tension:</strong> ' + esc(card.tension) + "</div>" +
-          '<div class="pvl-fc-foot"><span>' + esc(ax.label) + "</span>" +
+          '<div class="pvl-fc-foot"><span>' + esc(ax.label) + shortLink + "</span>" +
             '<button type="button" class="pvl-fc-flip-btn" data-flip-id="' + esc(card.id) + '" aria-pressed="' + (isFlipped ? "true" : "false") + '">' +
               (isSingleStudy ? "Flip to Back (Space)" : "Flip to Back") +
             "</button>" +
@@ -196,6 +197,12 @@
       if (idx !== -1) {
         state.cursor = idx;
         state.flippedStudy = false;
+        if (state.mode === "grid") {
+          var targetCard = document.getElementById("card-" + list[idx].id);
+          if (targetCard && targetCard.scrollIntoView) {
+            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
       }
     }
 
@@ -299,15 +306,15 @@
     if (exportBtn) {
       exportBtn.addEventListener("click", function () {
         var rows = filteredCards().map(function (c) {
-          var front = c.title + " (" + c.attribution + ")<br><br>" + c.maxim + "<br><br><i>Question:</i> " + c.tension;
+          var front = esc(c.title) + " (" + esc(c.attribution) + ")<br><br>" + esc(c.maxim) + "<br><br><i>Question:</i> " + esc(c.tension);
           var back =
             "<b>Tells:</b><ul>" +
-            (c.tells || []).map(function (t) { return "<li>" + t + "</li>"; }).join("") +
-            "</ul><b>Counter-move:</b> " + c.counter_move +
-            "<br><b>Binary check:</b> " + c.invariant +
-            "<br><b>Trap:</b> " + c.trap +
-            "<br><a href=\"https://panoramicviewlabs.github.io" + (c.syllabus_url || "/cards/") + "\">Syllabus link</a>";
-          return [front.replace(/\t|\n/g, " "), back.replace(/\t|\n/g, " "), "laws-in-a-flash axis-" + c.axis].join("\t");
+            (c.tells || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") +
+            "</ul><b>Counter-move:</b> " + esc(c.counter_move) +
+            "<br><b>Binary check:</b> " + esc(c.invariant) +
+            "<br><b>Trap:</b> " + esc(c.trap) +
+            "<br><a href=\"https://panoramicviewlabs.github.io" + esc(c.syllabus_url || "/cards/") + "\">Syllabus link</a>";
+          return [front.replace(/\t|\n/g, " "), back.replace(/\t|\n/g, " "), "laws-in-a-flash axis-" + esc(c.axis)].join("\t");
         });
         var blob = new Blob([rows.join("\n") + "\n"], { type: "text/tab-separated-values;charset=utf-8" });
         var url = URL.createObjectURL(blob);

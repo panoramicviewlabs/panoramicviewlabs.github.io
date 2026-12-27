@@ -30,7 +30,7 @@
   )[
     #grid(
       columns: (1fr, auto),
-      text(size: 7pt, weight: "bold", fill: rgb("#475569"))[FRONT -- \##card.number / 52],
+      text(size: 7pt, weight: "bold", fill: rgb("#475569"))[FRONT #sym.dot.c \##card.number / 52],
       box(inset: (x: 5pt, y: 2pt), radius: 3pt, fill: rgb("#0f172a"))[
         #text(size: 6.8pt, weight: "bold", fill: rgb("#f8fafc"))[#ax.suit]
       ],
@@ -62,7 +62,7 @@
   )[
     #grid(
       columns: (1fr, auto),
-      text(size: 7pt, weight: "bold", fill: rgb("#0f172a"))[BACK -- #card.title (\##card.number)],
+      text(size: 7pt, weight: "bold", fill: rgb("#0f172a"))[BACK #sym.dot.c #card.title (\##card.number)],
       text(size: 6.8pt, fill: rgb("#475569"))[#ax.label],
     )
     #v(4pt)
@@ -76,7 +76,7 @@
     #v(4pt)
     #text(size: 7pt, fill: rgb("#7f1d1d"))[*Trap:* #card.trap]
     #v(1fr)
-    #text(size: 6.5pt, fill: rgb("#475569"))[panoramicviewlabs.github.io/cards/ -- #card.syllabus_url]
+    #text(size: 6pt, fill: rgb("#475569"))[panoramicviewlabs.github.io/cards/ #sym.dot.c #card.syllabus_url]
   ]
 }
 
@@ -88,7 +88,7 @@
   radius: 4pt,
 )[
   #align(center + horizon)[
-    #text(size: 7.5pt, fill: rgb("#94a3b8"))[Laws of Software Engineering in a Flash -- Notes / Blank Card]
+    #text(size: 7.5pt, fill: rgb("#94a3b8"))[Laws of Software Engineering in a Flash #sym.dot.c Notes / Blank Card]
   ]
 ]
 

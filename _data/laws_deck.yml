@@ -106,7 +106,7 @@ cards:
     title: "1:1 Boundary Pair Conservation"
     attribution: "Panoramic View Specification (Z3 Proof 01)"
     maxim: "Every opened ingress boundary must settle strictly 1:1 into explicit egress, error, or timeout closure."
-    tension: "How can an API gateway log HTTP 200 while four percent of checkout users never land in Postgres?"
+    tension: "How can an API gateway log HTTP 200 while silent checkout failures never land in Postgres?"
     tells:
       - "Aggregated request counters balance 'roughly' while orphaned work queues wait indefinitely."
       - "Background retries create duplicate side effects without closing the parent correlation span."
@@ -177,7 +177,7 @@ cards:
       - "Staging chaos events accidentally page on-call or pollute historical baselines."
     counter_move: "Tag every event with cohort=operational | cohort=control and isolate dashboards/SLOs strictly."
     invariant: "Prove d(operational_sli) / d(control_events) == 0 across all evaluation queries."
-    trap: "Assuming dev probes do not skew ratios because production usually has high volume -- quiet windows invert that."
+    trap: "Assuming dev probes do not skew ratios because production usually has high volume; quiet windows invert that."
     syllabus_url: "/viewer/?preset=comparison&cohort=control"
 
   - number: 10
@@ -316,7 +316,7 @@ cards:
     axis: "flow"
     title: "Hyrum's Law"
     attribution: "Hyrum Wright (Software Engineering at Google, 2018)"
-    maxim: "With enough users of an API, every observable behavior -- bugs, ordering, timing -- will be depended on."
+    maxim: "With enough users of an API, every observable behavior (bugs, ordering, timing) will be depended on."
     tension: "Why did fixing an undocumented sort order break three internal clients who swore they used the spec?"
     tells:
       - "Consumers parse log text, wall-clock delays, or internal hash keys not covered by contracts."
@@ -433,7 +433,7 @@ cards:
     tension: "Why can two engineers and an AI stare at the exact same codebase and hold three incompatible mental models?"
     tells:
       - "Status disagreements stem from looking at unlinked dashboards, local memory, and conflicting glossaries."
-      - "Handoffs summarize conclusions ('fixed!') without linking executable proof outputs."
+      - "Handoffs summarize conclusions ('done') without linking executable proof outputs."
     counter_move: "Anchor discussions on shared schemas, canonical vocabulary slugs, and live replayable evidence artifacts."
     invariant: "Link claims directly to reproducible commands, commit SHAs, traces, or proof artifacts."
     trap: "Conflating majority agreement among two LLM reviewers with empirical verification."
@@ -476,8 +476,8 @@ cards:
     concept_id: "k:extended-mind"
     axis: "epistemology"
     title: "Extended Mind & Stigmergy"
-    attribution: "Andy Clark & David Chalmers (1998) / Pierre-Paul Grasse (1959)"
-    maxim: "Structured workspace artifacts -- handoffs, schemas, catalogs -- form the externalized memory loop of shared cognition."
+    attribution: "Andy Clark & David Chalmers (1998) / Pierre-Paul Grassé (1959)"
+    maxim: "Structured workspace artifacts (handoffs, schemas, catalogs) form the externalized memory loop of shared cognition."
     tension: "Why do long agent and developer sessions lose coherent architecture the instant context compacts?"
     tells:
       - "Important design decisions live only in ephemeral scrollback rather than durable repo files."
@@ -558,7 +558,7 @@ cards:
     axis: "epistemology"
     title: "The Adjacent Possible"
     attribution: "Stuart Kauffman (Investigations, 2000)"
-    maxim: "Evolution -- biological or architectural -- moves one structural recombination step at a time from existing parts."
+    maxim: "Evolution, biological or architectural, moves one structural recombination step at a time from existing parts."
     tension: "Why does leaping straight to an abstract cloud utopia fail while building one verified seam unlocks three next steps?"
     tells:
       - "Speculative designs invent future plugin hierarchies with zero live consumers."
@@ -594,7 +594,7 @@ cards:
     tension: "Why did talking to one observability engineer unlock a database deadlock bug three backend devs missed?"
     tells:
       - "Cliques reuse the exact same assumptions and miss systemic seams right between subsystems."
-      - "Knowledge bases stay siloed across repos (`app` vs `infra` vs `docs`) with zero shared linking keys."
+      - "Knowledge bases stay siloed across repos (app vs. infra vs. docs) with zero shared linking keys."
     counter_move: "Connect cross-repo catalogs, traces, and glossaries via explicit bridging edges and periodic cross-reviews."
     invariant: "Maintain bidirectional links between concept definitions, runtime telemetry paths, and live code files."
     trap: "Treating bridge brokers as bottlenecks rather than building shared readable maps for everyone."
@@ -652,7 +652,7 @@ cards:
     axis: "seams"
     title: "Postel's Law (Robustness Principle)"
     attribution: "Jon Postel (RFC 761 / Transmission Control Protocol, 1980)"
-    maxim: "Be conservative in what you send, liberal in what you accept -- at human-facing edges, not unsafe parsers."
+    maxim: "Be conservative in what you send, liberal in what you accept, at human-facing edges rather than unsafe parsers."
     tension: "When should an API normalize legacy input variations vs. rejecting malformed contracts loudly?"
     tells:
       - "Silent normalization hides upstream data corruption until an irreversible side effect breaks weeks later."
@@ -697,7 +697,7 @@ cards:
     axis: "flow"
     title: "Parkinson's Law"
     attribution: "C. Northcote Parkinson (The Economist, 1955)"
-    maxim: "Work expands to fill the time and budget -- or context window -- allotted for its completion."
+    maxim: "Work expands to fill the time and budget (or context window) allotted for its completion."
     tension: "Why do trivial two-file features grow optional config DSLs whenever estimates have extra slack?"
     tells:
       - "Open-ended sprints spawn speculative abstractions instead of shipping crisp vertical slices."
@@ -720,7 +720,7 @@ cards:
     counter_move: "Choose CP (fail closed) vs. AP (convergent/eventual) per boundary and serialize conflicting writes cleanly."
     invariant: "Verify read-after-write vs. stale-tolerant invariants explicitly on stateful endpoints."
     trap: "Pretending distributed locks eliminate partitions rather than trading availability for correctness."
-    syllabus_url: "/formalism/"
+    syllabus_url: "/concepts/#cluster-reliability"
 
   - number: 44
     id: "law-44"
@@ -839,7 +839,7 @@ cards:
       - "Dead routes, resolved-looking stale errors, and stale UI banners numb operator attention."
     counter_move: "Repair broken signals immediately, quarantine genuine external flakes explicitly, keep /errors at zero."
     invariant: "Require zero ignored warnings on CI gates; fix or explicitly triage every failing check."
-    trap: "Masking broken windows with suppressions (`|| true`) rather than restoring true signal fidelity."
+    trap: "Masking broken windows with '|| true' suppressions rather than restoring true signal fidelity."
     syllabus_url: "/concepts/#cluster-craft"
 
   - number: 52
@@ -847,7 +847,7 @@ cards:
     axis: "formalism"
     title: "Defense in Depth (Swiss Cheese)"
     attribution: "James Reason (1990) & Security Engineering"
-    maxim: "Stack independent orthogonal checks -- boundary scrubbers, schemas, tests, telemetry -- so single holes never align."
+    maxim: "Stack independent orthogonal checks (boundary scrubbers, schemas, tests, telemetry) so single holes never align."
     tension: "How do you prevent one agent mistake, stale cache, or bad env var from leaking secrets or breaking production?"
     tells:
       - "All safety rests on one runtime prompt rule or a single manual review checklist."

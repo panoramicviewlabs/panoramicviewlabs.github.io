@@ -1658,7 +1658,7 @@ summary:hover { color: var(--gold); }
   color: var(--gold);
 }
 .pvl-cards-search {
-  min-inline-size: min(100%, 260px);
+  min-inline-size: min(100%, 290px);
   min-block-size: 40px;
   padding: 0.45rem 0.75rem;
   border-radius: 8px;
@@ -1666,6 +1666,31 @@ summary:hover { color: var(--gold); }
   background: var(--panel);
   color: var(--text);
   font-size: 0.9rem;
+}
+.pvl-mode-toggle {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+.syll-btn {
+  appearance: none;
+  font: 600 0.82rem var(--sans);
+  padding: 0.48rem 0.85rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.syll-btn:hover {
+  background: var(--panel-elevated);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.syll-btn.active {
+  background: linear-gradient(135deg, rgba(244, 200, 104, 0.2), rgba(241, 122, 54, 0.16));
+  border-color: var(--gold);
+  color: var(--gold);
 }
 .pvl-axis-filters {
   margin-bottom: 1.15rem;
