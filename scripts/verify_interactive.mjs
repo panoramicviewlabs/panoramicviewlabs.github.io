@@ -222,20 +222,22 @@ try {
       throw new Error(`/syllabus/ graph/vector interaction failed on ${vp.name}: ${JSON.stringify(syllabusCheck)}`);
     }
 
-    const cardsCheck = await navAndAssertClean("/cards/", `(() => {
+    const cardsCheck = await navAndAssertClean("/cards/#law-15", `(() => {
+      const initialTitle = document.querySelector("#pvlStudyMount .pvl-fc-title")?.textContent || "";
       document.getElementById("pvlStudyFlipBtn")?.click();
       const flippedText = document.getElementById("pvlStudyMount")?.textContent || "";
       document.getElementById("pvlModeGridBtn")?.click();
       const gridCards = document.querySelectorAll("#pvlCardsGrid .pvl-flashcard").length;
       document.getElementById("pvlModeStudyBtn")?.click();
       return {
+        deepLinked: initialTitle.includes("Conway"),
         flipped: flippedText.includes("Tells:"),
         gridCards,
         text: flippedText.slice(0, 120),
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
       };
     })()`);
-    if (!cardsCheck.flipped || cardsCheck.gridCards !== 52) {
+    if (!cardsCheck.deepLinked || !cardsCheck.flipped || cardsCheck.gridCards !== 52) {
       throw new Error(`/cards/ interaction failed on ${vp.name}: ${JSON.stringify(cardsCheck)}`);
     }
 

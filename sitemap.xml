@@ -10,9 +10,9 @@ layout: null
     <priority>1.0</priority>
     <video:video>
       <video:thumbnail_loc>{{ '/assets/video/pvl-concepts-demo-poster.png' | absolute_url }}</video:thumbnail_loc>
-      <video:title>Panoramic View Labs Concepts Demo: Catching Silent 4% Failures</video:title>
+      <video:title>Panoramic View Labs Concepts Demo: Catching Silent HTTP 200 Drops</video:title>
       <video:description>Walkthrough showing split-lens operational vs. control cohort comparison, Z3 flow proofs, bare-metal OpenTelemetry collector projection to PostgreSQL views, and AI sensemaking.</video:description>
-      <video:content_loc>{{ '/assets/video/pvl-concepts-demo.mp4' | absolute_url }}</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/8f9sP3Lqa3E</video:player_loc>
     </video:video>
   </url>
   <url>
@@ -21,9 +21,9 @@ layout: null
     <priority>0.9</priority>
     <video:video>
       <video:thumbnail_loc>{{ '/assets/video/ep-02-poster.png' | absolute_url }}</video:thumbnail_loc>
-      <video:title>Episode 2: With vs. Without Panoramic View (Silent 4% Drop)</video:title>
+      <video:title>Episode 2: With vs. Without Panoramic View</video:title>
       <video:description>Compare stock HTTP 200 metrics against Split-Lens 1:1 boundary pairing, PostgreSQL v_open_pairs detection, and dead-man timeout sweeping.</video:description>
-      <video:content_loc>{{ '/assets/video/ep-02-silent-drop-16x9.mp4' | absolute_url }}</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/iOYhciCR6uk</video:player_loc>
     </video:video>
   </url>
   <url>
@@ -34,7 +34,7 @@ layout: null
       <video:thumbnail_loc>{{ '/assets/video/ep-01-poster.png' | absolute_url }}</video:thumbnail_loc>
       <video:title>Episode 1: From Scattered Logs &amp; AOP Seams to a 4D+ Map</video:title>
       <video:description>Why scattered runtime logs and 2D dashboards miss silent drops, and how the 4D+ perspective aligns topology, causal time, cohort boundaries, and Three Truths.</video:description>
-      <video:content_loc>{{ '/assets/video/ep-01-4d-plus-perspective.mp4' | absolute_url }}</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/0KNxXyQhVXo</video:player_loc>
     </video:video>
   </url>
   <url>
@@ -45,7 +45,7 @@ layout: null
       <video:thumbnail_loc>{{ '/assets/video/short-4d-mapper-gear-sampling-poster.png' | absolute_url }}</video:thumbnail_loc>
       <video:title>Gear-Ratio Sampling, Feature Flags &amp; 4D Query Mapping</video:title>
       <video:description>Interactive gear-ratio sampling simulator and 4D query generator across processes, time windows, commit fences, and feature-flag cohorts.</video:description>
-      <video:content_loc>{{ '/assets/video/short-4d-mapper-gear-sampling.mp4' | absolute_url }}</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/vKjnwm0H7AI</video:player_loc>
     </video:video>
   </url>
   <url>
@@ -76,7 +76,7 @@ layout: null
       <video:thumbnail_loc>{{ '/assets/video/short-ruby2shell-commit-diff-poster.png' | absolute_url }}</video:thumbnail_loc>
       <video:title>Before vs. After Commit: Proof in One Diff (Ruby2Shell CVE Warning)</video:title>
       <video:description>Follow CVE guidance across CRuby runtimes (Ruby2Shell CVE-2026-132825), local mirrors, caches, and lockfiles, then verify post-commit stability with git-anchored Panoramic View telemetry diffs.</video:description>
-      <video:content_loc>{{ '/assets/video/short-ruby2shell-commit-diff.mp4' | absolute_url }}</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/qgSSou6a3wQ</video:player_loc>
     </video:video>
   </url>
   <url>
@@ -92,7 +92,7 @@ layout: null
       <video:thumbnail_loc>{{ '/assets/video/phalanx-duel-layer-telemetry-poster.png' | absolute_url }}</video:thumbnail_loc>
       <video:title>Deriving a Phalanx Duel Board &amp; Bot MCTS Decisions From Layer Telemetry</video:title>
       <video:description>Event-sourced 2x4 dual-player board reconstruction, pre-commit MCTS bot decision scoring, MatchActor gate rejection, and 682 real playthrough telemetry events.</video:description>
-      <video:content_loc>{{ '/assets/video/phalanx-duel-layer-telemetry-16x9.mp4' | absolute_url }}</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/PY3MDLjjV0A</video:player_loc>
     </video:video>
   </url>
   <url>
@@ -124,6 +124,16 @@ layout: null
     <loc>{{ '/concepts/' | absolute_url }}</loc>
     <changefreq>weekly</changefreq>
     <priority>0.82</priority>
+  </url>
+  <url>
+    <loc>{{ '/syllabus/' | absolute_url }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>{{ '/cards/' | absolute_url }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
   </url>
   <url>
     <loc>{{ '/system-as-machine/' | absolute_url }}</loc>

@@ -82,7 +82,8 @@
         .join("");
 
       var linksHtml =
-        '<a class="pvl-card-link" href="' + esc(card.syllabus_url || "/syllabus/") + '">Syllabus / Cluster</a>';
+        '<a class="pvl-card-link" href="' + esc(card.syllabus_url || "/syllabus/") + '">Syllabus</a>' +
+        ' &middot; <a class="pvl-card-link" href="#' + esc(card.id) + '">Permalink</a>';
       if (card.video_url) {
         linksHtml +=
           ' &middot; <a class="pvl-card-link" href="' + esc(card.video_url) + '">Watch Short</a>';
@@ -166,11 +167,44 @@
       }
     }
 
+    function syncHash(card) {
+      if (!card || !window.history || !window.history.replaceState) return;
+      try {
+        window.history.replaceState(null, "", "#" + card.id);
+      } catch (e) {}
+    }
+
+    function applyHashSelection() {
+      var raw = (window.location.hash || "").replace(/^#/, "").replace(/^card-/, "");
+      if (!raw) return;
+      var list = filteredCards();
+      var idx = list.findIndex(function (c) {
+        return c.id === raw || c.concept_id === raw;
+      });
+      if (idx === -1 && (state.axis !== "all" || state.query)) {
+        state.axis = "all";
+        state.query = "";
+        if (searchEl) searchEl.value = "";
+        document.querySelectorAll(".pvl-axis-filters [data-axis]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-axis") === "all");
+        });
+        list = filteredCards();
+        idx = list.findIndex(function (c) {
+          return c.id === raw || c.concept_id === raw;
+        });
+      }
+      if (idx !== -1) {
+        state.cursor = idx;
+        state.flippedStudy = false;
+      }
+    }
+
     function step(delta) {
       var list = filteredCards();
       if (list.length === 0) return;
       state.cursor = (state.cursor + delta + list.length) % list.length;
       state.flippedStudy = false;
+      syncHash(list[state.cursor]);
       render();
     }
 
@@ -287,6 +321,12 @@
       });
     }
 
+    window.addEventListener("hashchange", function () {
+      applyHashSelection();
+      render();
+    });
+
+    applyHashSelection();
     render();
   }
 

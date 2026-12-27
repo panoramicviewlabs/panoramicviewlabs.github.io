@@ -2,7 +2,7 @@
 
 > Open-standard system visibility that pairs human workflow intent with verifiable telemetry and mathematical state proofs before deploy.
 
-Panoramic View Labs builds concepts first and thin OpenTelemetry-native bindings second, helping teams find silent 4% workflow drops that green HTTP dashboards hide.
+Panoramic View Labs builds concepts first and thin OpenTelemetry-native bindings second, helping teams catch silent HTTP-200 workflow drops, quarantine synthetic test probes from operational SLOs, and verify state transitions cleanly before deploy.
 
 ## Core Narrative & Proof
 
@@ -10,6 +10,7 @@ Panoramic View Labs builds concepts first and thin OpenTelemetry-native bindings
 - [Learner Guide (4-Step Mastery Path)](https://panoramicviewlabs.github.io/learn/): Zero-to-proof curriculum starting with a 3-minute silent-drop demo and runnable labs.
 - [Lineage & Reading Map](https://panoramicviewlabs.github.io/lineage/): Index connecting Aspect-Oriented Programming, characterization testing, System Cartography, Strangler Fig seams, and OpenTelemetry essays on just3ws.com to live PVL demos.
 - [Concepts & Definitions](https://panoramicviewlabs.github.io/concepts/): Seven-cluster reference defining NFRs, SLIs/SLOs/SLAs, KPIs/OKRs, DORA, DevEx, Goodhart's Law, Jevons Paradox, Wu Wei/Cook Ding, architectural seams, socio-technical topologies, and foundational epistemology / cognitive architecture.
+- [Laws of Software Engineering in a Flash (52-Card Deck)](https://panoramicviewlabs.github.io/cards/): Agile-in-a-Flash style study cards (Conway, Goodhart, Nyquist, Little's Law, POSIWID) with Anki TSV export and duplex 3x5 printable PDF.
 - [8-Module Keyed Syllabus & Vector/Graph Corpus](https://panoramicviewlabs.github.io/syllabus/): Interconnected, nested learning corpus with bidirectional backlinks, primary citations, Z3 proofs, interactive 5D vector + graph explorer, and machine-readable export at https://panoramicviewlabs.github.io/syllabus/corpus.json.
 - [The 4D+ Perspective](https://panoramicviewlabs.github.io/4d-plus/): Rotating distributed workflows across space, causal time, cohort boundaries, and Truth Accounts (plus Episode 1 video).
 - [Thesis & Technical Wedge (Why Now)](https://panoramicviewlabs.github.io/thesis/): Inverted observability pyramid, Zero-SDK entry wedge, Z3 pre-deploy proofs, and <2 KB local-AI brief economics.

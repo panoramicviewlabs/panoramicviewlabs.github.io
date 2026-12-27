@@ -15,20 +15,26 @@
       "intent_signal": "Three Accounts Delta: Expected vs. Encoded vs. Observed Reality",
       "runnable_cmd": "open https://panoramicviewlabs.github.io/4d-plus/",
       "companion_url": "https://panoramicviewlabs.github.io/4d-plus/",
-      "cut_16x9": "assets/video/ep-01-4d-plus-perspective.mp4",
-      "cut_9x16": "assets/video/ep-01-4d-plus-perspective-short.mp4"
+      "youtube_id": "0KNxXyQhVXo",
+      "youtube_url": "https://youtu.be/0KNxXyQhVXo",
+      "youtube_short_id": "-gMUwjIhuAo",
+      "youtube_short_url": "https://youtube.com/shorts/-gMUwjIhuAo",
+      "poster": "assets/video/ep-01-poster.png"
     },
     {
       "id": "ep-02-with-vs-without-silent-drop",
       "episode_number": 2,
-      "title": "With vs. Without Panoramic View: Catching the Silent 4% Drop",
+      "title": "With vs. Without Panoramic View: Catching Silent HTTP 200 Drops",
       "short_title": "HTTP 200 Lied: Catching an Open Ingress Seam",
       "duration_target": "5m / 50s",
       "intent_signal": "v_boundary_pairs -> pair-case-drop | closed = false (Open Seam Amber Tell)",
       "runnable_cmd": "open 'https://panoramicviewlabs.github.io/viewer/?preset=split-lens&filter=open'",
       "companion_url": "https://panoramicviewlabs.github.io/with-vs-without/",
-      "cut_16x9": "assets/video/ep-02-silent-drop-16x9.mp4",
-      "cut_9x16": "assets/video/ep-02-silent-drop-short.mp4"
+      "youtube_id": "iOYhciCR6uk",
+      "youtube_url": "https://youtu.be/iOYhciCR6uk",
+      "youtube_short_id": "gq26xs1XHf8",
+      "youtube_short_url": "https://youtube.com/shorts/gq26xs1XHf8",
+      "poster": "assets/video/ep-02-poster.png"
     },
     {
       "id": "ep-03-cohort-calibration-isolation",
@@ -111,7 +117,8 @@
       "intent_signal": "34befbf diff -> 681 -> 0 errors | Ruby2Shell CVE-2026-132825 (< 4.0.10 -> 4.0.10)",
       "runnable_cmd": "node scripts/record_chapter_03_short.mjs",
       "companion_url": "https://panoramicviewlabs.github.io/series/#short-ruby2shell-commit-diff",
-      "cut_9x16": "assets/video/short-ruby2shell-commit-diff.mp4",
+      "youtube_id": "qgSSou6a3wQ",
+      "youtube_url": "https://youtube.com/shorts/qgSSou6a3wQ",
       "poster": "assets/video/short-ruby2shell-commit-diff-poster.png"
     },
     {
@@ -121,7 +128,8 @@
       "intent_signal": "24:1 gear aliasing (0% head vs 100% seam tail) + 53 live nodes over CORS",
       "runnable_cmd": "node scripts/record_chapter_04_mapper_short.mjs",
       "companion_url": "https://panoramicviewlabs.github.io/mapper/",
-      "cut_9x16": "assets/video/short-4d-mapper-gear-sampling.mp4",
+      "youtube_id": "vKjnwm0H7AI",
+      "youtube_url": "https://youtube.com/shorts/vKjnwm0H7AI",
       "poster": "assets/video/short-4d-mapper-gear-sampling-poster.png"
     },
     {
@@ -131,8 +139,10 @@
       "intent_signal": "682 real MatchActor + bot.decision events folded -> P1 LP=20, P0 LP=17",
       "runnable_cmd": "node scripts/record_chapter_05_phalanx_duel.mjs",
       "companion_url": "https://panoramicviewlabs.github.io/phalanx/",
-      "cut_16x9": "assets/video/phalanx-duel-layer-telemetry-16x9.mp4",
-      "cut_9x16": "assets/video/short-phalanx-duel-board-derived-9x16.mp4",
+      "youtube_id": "zmAAIAcNEX8",
+      "youtube_url": "https://youtube.com/shorts/zmAAIAcNEX8",
+      "youtube_16x9_id": "PY3MDLjjV0A",
+      "youtube_16x9_url": "https://youtu.be/PY3MDLjjV0A",
       "poster": "assets/video/short-phalanx-duel-board-derived-poster.png"
     }
   ]
