@@ -20,7 +20,7 @@ image_alt: "The SLO-I-A track card showing NFR, SLI, SLO, SLA progression and li
 </section>
 
 <aside class="callout" role="note" aria-label="Voice synthesis and visual disclosure">
-  <strong>Provenance &amp; Disclosure:</strong> Vocals on these concept tracks use local speech synthesis (<code>chatterbox-turbo-fp16</code>) conditioned on Mike Hall's authorized H2n studio voice reference, pitch-locked and harmonized with <code>pyworld</code> and rendered over MIDI/DSP synths. Visuals contain zero AI-generated raster images and are authored deterministically with OpenPencil (<code>.fig</code> scene graphs) and <code>ffmpeg</code> waveforms. Full 720p MP4 music videos are queued for <a href="https://www.youtube.com/@just3ws-mike" target="_blank" rel="noopener">@just3ws-mike</a>.
+  <strong>Provenance &amp; Disclosure:</strong> Vocals on these concept tracks use local speech synthesis (<code>chatterbox-turbo-fp16</code>) conditioned on Mike Hall's authorized H2n studio voice reference, pitch-locked and harmonized with <code>pyworld</code> and rendered over MIDI/DSP synths. Visuals contain zero AI-generated raster images and are authored deterministically with OpenPencil (<code>.fig</code> scene graphs) and <code>ffmpeg</code> waveforms. Both 720p music videos are live on <a href="https://www.youtube.com/@just3ws-mike" target="_blank" rel="noopener">@just3ws-mike</a> and embedded below.
 </aside>
 
 <section class="pvl-tracks-grid" aria-label="Published concept tracks">
@@ -33,7 +33,7 @@ image_alt: "The SLO-I-A track card showing NFR, SLI, SLO, SLA progression and li
       </div>
     </div>
 
-    <img class="pvl-track-poster" src="{{ '/assets/images/track-06-high-control-poster.png' | relative_url }}" alt="High Control Systems Always Fail OpenPencil video frame with oscilloscope waveform" loading="lazy" />
+    {% include youtube_embed.html youtube_id="nQROUrJso9U" title="High Control Systems Always Fail | Laws in a Flash Audio Lab" poster="/assets/images/track-06-high-control-poster.png" %}
 
     <audio class="pvl-track-audio" controls preload="metadata" src="{{ '/assets/audio/06-high-control-systems-always-fail.mp3' | relative_url }}">
       Your browser does not support HTML5 audio. <a href="{{ '/assets/audio/06-high-control-systems-always-fail.mp3' | relative_url }}">Download MP3</a>.
@@ -61,7 +61,7 @@ image_alt: "The SLO-I-A track card showing NFR, SLI, SLO, SLA progression and li
       </div>
     </div>
 
-    <img class="pvl-track-poster" src="{{ '/assets/images/track-07-slo-i-a-poster.png' | relative_url }}" alt="The SLO-I-A OpenPencil video frame highlighting NFR SLI SLO SLA progression" loading="lazy" />
+    {% include youtube_embed.html youtube_id="uPcni7OYuTY" title="The SLO-I-A (NFR to SLI, SLO, and SLA) | Laws in a Flash Audio Lab" poster="/assets/images/track-07-slo-i-a-poster.png" %}
 
     <audio class="pvl-track-audio" controls preload="metadata" src="{{ '/assets/audio/07-the-slo-i-a.mp3' | relative_url }}">
       Your browser does not support HTML5 audio. <a href="{{ '/assets/audio/07-the-slo-i-a.mp3' | relative_url }}">Download MP3</a>.
