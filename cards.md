@@ -1,21 +1,21 @@
 ---
 layout: default
-title: "Laws of Software Engineering in a Flash (52-Card Deck)"
-description: "An interactive, printable 52-card Agile-in-a-Flash style deck uniting software engineering laws, runtime tells, deterministic checks, and companion concept shorts."
+title: "Engineering Concepts in a Flash (74-Card Deck)"
+description: "An interactive, printable 74-card deck of concise engineering definitions, context, scope notes, and further reading."
 image: /assets/images/og-cards.png
-image_alt: "Laws of Software Engineering in a Flash: 52 two-sided engineering law flashcards showing front maxims, back runtime tells, binary invariants, and printable PDF export."
+image_alt: "Engineering Concepts in a Flash: 74 two-sided study cards with definitions, context, scope notes, and further reading."
 ---
 
 {% assign deck = site.data.laws_deck %}
 
 <section class="hero">
   <p class="eyebrow">Flash Card Deck &middot; {{ deck.cards.size }} Cards Across 5 Axes</p>
-  <h1>Laws of Software Engineering in a Flash</h1>
+  <h1>Engineering Concepts in a Flash</h1>
   <p class="lede">
-    Inspired by the index-card discipline of <em>Agile in a Flash</em> and the dual-sided printable design of Phalanx Duel: every card compresses one engineering law onto a <strong>Front</strong> (maxim + intuition question) and a <strong>Back</strong> (runtime tells, counter-move, binary invariant, and trap).
+    Answer one question, then flip for a short answer, an example, and further reading. Related cards sit together. Card numbers stay fixed so you can share them.
   </p>
   <div class="cta-row">
-    <a class="btn primary" href="{{ deck.pdf_url | relative_url }}" download>Download Duplex Printable PDF (52 Cards)</a>
+    <a class="btn primary" href="{{ deck.pdf_url | relative_url }}" download>Download Duplex Printable PDF (74 Cards)</a>
     <button type="button" class="btn" id="pvlExportAnkiBtn">Export Anki / Quizlet TSV</button>
     <a class="btn" href="{{ '/tracks/' | relative_url }}">Laws Audio Tracks</a>
     <a class="btn" href="{{ '/syllabus/' | relative_url }}">8-Module Keyed Syllabus</a>
@@ -27,14 +27,15 @@ image_alt: "Laws of Software Engineering in a Flash: 52 two-sided engineering la
   <div class="pvl-cards-toolbar">
     <div class="pvl-cards-toolbar-left">
       <h2 id="pvl-study-heading" style="margin:0; font-size:1.15rem;">Study &amp; Browse Deck</h2>
-      <span id="pvlCardsCount" class="pvl-cards-pill">52 of 52 cards</span>
+      <span id="pvlCardsCount" class="pvl-cards-pill">74 of 74 cards</span>
     </div>
     <div class="pvl-cards-controls">
       <label class="pvl-sr-only" for="pvlCardsSearch">Filter cards by keyword</label>
-      <input type="search" id="pvlCardsSearch" class="pvl-cards-search" placeholder="Search Conway, Nyquist, Z3, timeout..." autocomplete="off" />
+      <input type="search" id="pvlCardsSearch" class="pvl-cards-search" placeholder="Search Conway, Nyquist, idempotent, timeout..." autocomplete="off" />
       <div class="pvl-mode-toggle" role="group" aria-label="Deck view mode">
         <button type="button" class="syll-btn active" id="pvlModeStudyBtn" aria-pressed="true">Study Card</button>
-        <button type="button" class="syll-btn" id="pvlModeGridBtn" aria-pressed="false">Full 52 Grid</button>
+        <button type="button" class="syll-btn" id="pvlModePlayBtn" aria-pressed="false">Quick Play</button>
+        <button type="button" class="syll-btn" id="pvlModeGridBtn" aria-pressed="false">All cards</button>
       </div>
     </div>
   </div>
@@ -56,6 +57,8 @@ image_alt: "Laws of Software Engineering in a Flash: 52 two-sided engineering la
     </div>
     <p id="pvlStudyPosition" class="pvl-study-pos" aria-live="polite"></p>
   </div>
+
+  <p class="meta">In Quick Play, recall the idea, reveal the answer, then mark whether you remembered it. Reading and video links appear after each answer.</p>
 
   <div id="pvlCardsGrid" class="pvl-cards-grid" hidden></div>
 

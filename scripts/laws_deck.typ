@@ -30,7 +30,7 @@
   )[
     #grid(
       columns: (1fr, auto),
-      text(size: 7pt, weight: "bold", fill: rgb("#475569"))[FRONT #sym.dot.c \##card.number / 52],
+      text(size: 7pt, weight: "bold", fill: rgb("#475569"))[FRONT #sym.dot.c \##card.number / #cards.len()],
       box(inset: (x: 5pt, y: 2pt), radius: 3pt, fill: rgb("#0f172a"))[
         #text(size: 6.8pt, weight: "bold", fill: rgb("#f8fafc"))[#ax.suit]
       ],
@@ -38,15 +38,11 @@
     #v(6pt)
     #text(size: 12pt, weight: "bold", fill: rgb("#0f172a"))[#card.title]
     #v(1pt)
-    #text(size: 7.2pt, style: "italic", fill: rgb("#475569"))[#card.attribution]
+    #text(size: 7.2pt, style: "italic", fill: rgb("#475569"))[#card.kind]
     #v(7pt)
     #line(length: 100%, stroke: 0.5pt + rgb("#cbd5e1"))
     #v(7pt)
-    #text(size: 9pt, weight: "semibold", fill: rgb("#0f172a"))[#card.maxim]
-    #v(1fr)
-    #box(width: 100%, inset: 6pt, radius: 3pt, fill: rgb("#f8fafc"), stroke: 0.4pt + rgb("#e2e8f0"))[
-      #text(size: 7.4pt, fill: rgb("#334155"))[*Question:* #card.tension]
-    ]
+    #text(size: 9pt, weight: "semibold", fill: rgb("#0f172a"))[#card.tension]
   ]
 }
 
@@ -65,18 +61,16 @@
       text(size: 7pt, weight: "bold", fill: rgb("#0f172a"))[BACK #sym.dot.c #card.title (\##card.number)],
       text(size: 6.8pt, fill: rgb("#475569"))[#ax.label],
     )
-    #v(4pt)
-    #text(size: 7.2pt, fill: rgb("#1e293b"))[*Tells:* #card.tells.join(" | ")]
-    #v(4pt)
-    #text(size: 7.3pt, fill: rgb("#0f172a"))[*Counter-move:* #card.counter_move]
-    #v(4pt)
-    #box(width: 100%, inset: (x: 5pt, y: 4pt), radius: 3pt, fill: rgb("#ecfdf5"), stroke: 0.4pt + rgb("#6ee7b7"))[
-      #text(size: 7pt, fill: rgb("#065f46"))[*Check:* #card.invariant]
-    ]
-    #v(4pt)
-    #text(size: 7pt, fill: rgb("#7f1d1d"))[*Trap:* #card.trap]
+    #v(6pt)
+    #text(size: 10pt, weight: "bold")[#card.definition]
+    #v(5pt)
+    #text(size: 9pt)[#card.context]
+    #v(5pt)
+    #text(size: 8.5pt, fill: rgb("#475569"))[#card.scope_note]
     #v(1fr)
-    #text(size: 6pt, fill: rgb("#475569"))[panoramicviewlabs.github.io/cards/ #sym.dot.c #card.syllabus_url]
+    #text(size: 7.5pt, fill: rgb("#075985"))[#link(card.further_reading_url)[#card.attribution]]
+    #linebreak()
+    #text(size: 7pt)[panoramicviewlabs.github.io/cards/\##card.id]
   ]
 }
 
@@ -88,7 +82,7 @@
   radius: 4pt,
 )[
   #align(center + horizon)[
-    #text(size: 7.5pt, fill: rgb("#94a3b8"))[Laws of Software Engineering in a Flash #sym.dot.c Notes / Blank Card]
+    #text(size: 7.5pt, fill: rgb("#94a3b8"))[Engineering Concepts in a Flash #sym.dot.c Notes / Blank Card]
   ]
 ]
 

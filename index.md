@@ -133,9 +133,9 @@ cd spec &amp;&amp; make proof-lab</code></pre>
       <p>Add our agent skills via <code>npx skills add panoramicviewlabs/spec</code> or inspect the 6 open repositories and Draft 2020-12 schemas.</p>
     </article>
     <article class="card">
-      <p class="card-tag">52-Card Practitioner Deck</p>
-      <h3><a href="{{ '/cards/' | relative_url }}">Laws of Software Engineering in a Flash</a></h3>
-      <p>Flip through 52 Agile-in-a-Flash style index cards (Conway, Goodhart, Nyquist, Little's Law, POSIWID), export Anki TSV, or download the duplex 3x5 printable PDF.</p>
+      <p class="card-tag">74-Card Practitioner Deck</p>
+      <h3><a href="{{ '/cards/' | relative_url }}">Engineering Concepts in a Flash</a></h3>
+      <p>Flip through 74 Agile-in-a-Flash style index cards (Conway, Goodhart, Nyquist, Little's Law, POSIWID), export Anki TSV, or download the duplex 3.5 × 2.5 inch printable PDF.</p>
     </article>
   </div>
 </section>
@@ -180,7 +180,7 @@ cd spec &amp;&amp; make proof-lab</code></pre>
     <article class="card">
       <p class="card-tag">The Craftsman Stance</p>
       <h3>Human judgment stays in the driver's seat</h3>
-      <p>Every tool here, from zero-SDK collector rules to Z3 proofs and the 52-card <a href="{{ '/cards/' | relative_url }}">Laws in a Flash</a> deck, follows one rule: make what the system actually does visible enough for one working engineer to verify without trusting black-box hype. Read the origin trail in <a href="{{ '/lineage/' | relative_url }}">Lineage</a> or <a href="https://www.just3ws.com/2026/09/02/the-long-way-back-to-here.html" target="_blank" rel="noopener">The Long Way Back to Here</a>.</p>
+      <p>Every tool here, from zero-SDK collector rules to Z3 proofs and the 74-card <a href="{{ '/cards/' | relative_url }}">Engineering Concepts in a Flash</a> deck, follows one rule: make what the system actually does visible enough for one working engineer to verify without trusting black-box hype. Read the origin trail in <a href="{{ '/lineage/' | relative_url }}">Lineage</a> or <a href="https://www.just3ws.com/2026/09/02/the-long-way-back-to-here.html" target="_blank" rel="noopener">The Long Way Back to Here</a>.</p>
     </article>
     <article class="card">
       <p class="card-tag">Open Invitation</p>

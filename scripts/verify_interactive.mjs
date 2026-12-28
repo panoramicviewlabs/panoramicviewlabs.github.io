@@ -228,16 +228,32 @@ try {
       const flippedText = document.getElementById("pvlStudyMount")?.textContent || "";
       document.getElementById("pvlModeGridBtn")?.click();
       const gridCards = document.querySelectorAll("#pvlCardsGrid .pvl-flashcard").length;
+      document.getElementById("pvlModePlayBtn")?.click();
+      const mount = document.getElementById("pvlStudyMount");
+      const cards = JSON.parse(document.getElementById("pvl-laws-deck-data").textContent).cards;
+      for (const card of cards) {
+        if (!mount.textContent.includes(card.tension) || mount.textContent.includes(card.definition)) {
+          throw new Error("Invalid prompt " + card.id);
+        }
+        mount.querySelector('[data-game-action="reveal"]').click();
+        if (!mount.textContent.includes(card.definition) ||
+            mount.querySelector("a").getAttribute("href") !== card.further_reading_url) {
+          throw new Error("Invalid answer or reading " + card.id);
+        }
+        mount.querySelector('[data-game-action="remembered"]').click();
+      }
+      const complete = mount.textContent.includes("74 of 74");
       document.getElementById("pvlModeStudyBtn")?.click();
       return {
+        complete,
         deepLinked: initialTitle.includes("Conway"),
-        flipped: flippedText.includes("Tells:"),
+        flipped: flippedText.includes("How the people building it communicate.") && flippedText.includes("Further reading"),
         gridCards,
         text: flippedText.slice(0, 120),
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
       };
     })()`);
-    if (!cardsCheck.deepLinked || !cardsCheck.flipped || cardsCheck.gridCards !== 52) {
+    if (!cardsCheck.complete || !cardsCheck.deepLinked || !cardsCheck.flipped || cardsCheck.gridCards !== 74) {
       throw new Error(`/cards/ interaction failed on ${vp.name}: ${JSON.stringify(cardsCheck)}`);
     }
 

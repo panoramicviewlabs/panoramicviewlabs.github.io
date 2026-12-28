@@ -63,11 +63,11 @@ const CARDS = [
   },
   {
     out: "assets/images/og-cards.png",
-    eyebrow: "52-Card Deck · Laws in a Flash",
-    titleTop: "52 Laws. Runtime",
-    titleAccent: "Tells & Proofs.",
-    sub: "Every engineering law compressed into a two-sided card: Front maxim and Back runtime tell, counter-move, and binary invariant.",
-    pills: ["52 Cards · 5 Axes", "18-Pg Duplex PDF", "Anki TSV + Shorts"],
+    eyebrow: "74 cards · Quick Play",
+    titleTop: "Engineering",
+    titleAccent: "Concepts in a Flash",
+    sub: "Try one question at a time. Flip for a short answer, a working example, and further reading.",
+    pills: ["74 Cards · 5 Axes", "26-Pg Duplex PDF", "Anki TSV + Shorts"],
     readout: "panoramicviewlabs.github.io/cards/",
     flashcardPreview: true,
   },
@@ -85,7 +85,7 @@ function buildHtml(card, avatarB64) {
   html, body {
     width: 1200px; height: 630px; overflow: hidden;
     background:
-      radial-gradient(620px 520px at 79% 50%, rgba(168, 42, 99, 0.34), rgba(241, 122, 54, 0.14) 48%, transparent 72%),
+      radial-gradient(620px 520px at 79% 50%, rgba(168, 42, 99, 0.34), rgba(241, 122, 54, 0.14) 48%, transparent 74%),
       radial-gradient(540px 440px at 14% 25%, rgba(201, 138, 91, 0.18), transparent 70%),
       linear-gradient(90deg, #16141d 0%, #0d0b14 58%, #0a0810 100%);
     color: #f4efe2;
@@ -174,14 +174,14 @@ function buildHtml(card, avatarB64) {
     ${card.flashcardPreview ? `
     <div class="deck-stack">
       <div class="index-card front">
-        <div class="card-tag"><span>FRONT · LAW #15</span><span>FLASH DECK</span></div>
+        <div class="card-tag"><span>FRONT · CARD #15</span><span>FLASH DECK</span></div>
         <div class="card-title">Conway's Law</div>
-        <div class="card-copy">Systems copy the communication paths of the teams that build them.</div>
+        <div class="card-copy">What organizational pattern tends to appear in a system’s design?</div>
       </div>
       <div class="index-card back">
-        <div class="card-tag back-tag"><span>BACK · CONFORMANCE</span><span>AXIS: BOUNDARY</span></div>
-        <div class="card-copy">Watch cross-team handoff latency &amp; duplicate glue matching org chart splits.</div>
-        <div class="card-check">gate: boundary_pair_closed == 1</div>
+        <div class="card-tag back-tag"><span>BACK · CARD #15</span><span>FLOW</span></div>
+        <div class="card-copy">How the people building it communicate.</div>
+        <div class="card-check">Melvin Conway · 1968</div>
       </div>
     </div>
     <div class="readout-row">
@@ -198,6 +198,7 @@ const avatarB64 = fs.readFileSync(AVATAR_PATH).toString("base64");
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "pvl-og-"));
 try {
   for (const card of CARDS) {
+    if (process.argv.includes("--cards-only") && !card.flashcardPreview) continue;
     const outFile = path.join(PORTAL_ROOT, card.out);
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     const htmlPath = path.join(tmpDir, `${path.basename(card.out, ".png")}.html`);

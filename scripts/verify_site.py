@@ -206,8 +206,8 @@ def main() -> int:
         else:
             deck = json.loads(m.group(1))
             deck_cards = deck.get("cards", [])
-            if len(deck_cards) != 52:
-                errors.append(f"cards/index.html: expected 52 cards, found {len(deck_cards)}")
+            if len(deck_cards) != 74:
+                errors.append(f"cards/index.html: expected 74 cards, found {len(deck_cards)}")
             for card in deck_cards:
                 cid = card.get("id", "unknown")
                 surl = card.get("syllabus_url", "")

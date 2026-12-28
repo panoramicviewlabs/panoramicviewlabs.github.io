@@ -1645,6 +1645,17 @@ summary:hover { color: var(--gold); }
   gap: 0.65rem;
   align-items: center;
 }
+
+.pvl-study-stage.is-play-mode > .pvl-study-nav {
+  display: none;
+}
+
+.pvl-play-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
 .pvl-cards-toolbar {
   justify-content: space-between;
   margin-bottom: 0.85rem;

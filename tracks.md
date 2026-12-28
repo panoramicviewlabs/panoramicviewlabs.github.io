@@ -10,10 +10,10 @@ image_alt: "The SLO-I-A track card showing NFR, SLI, SLO, SLA progression and li
   <p class="eyebrow">Panoramic View Audio Lab &middot; Zero AI Raster Art</p>
   <h1>Laws in a Flash: Soundtrack &amp; Concept Tracks</h1>
   <p class="lede">
-    Original synth-punk and synth-pop mnemonic tracks built directly from the <a href="{{ '/cards/' | relative_url }}">52 Laws of Software Engineering</a> deck. Every track pairs DSP pitch/choir arrangement with OpenPencil vector slide plates and mathematical <code>ffmpeg</code> oscilloscopes.
+    Original synth-punk and synth-pop mnemonic tracks built directly from the <a href="{{ '/cards/' | relative_url }}">Engineering Concepts in a Flash</a> deck. Every track pairs DSP pitch/choir arrangement with OpenPencil vector slide plates and mathematical <code>ffmpeg</code> oscilloscopes.
   </p>
   <div class="cta-row">
-    <a class="btn primary" href="{{ '/cards/' | relative_url }}">Study All 52 Flash Cards</a>
+    <a class="btn primary" href="{{ '/cards/' | relative_url }}">Study All 74 Flash Cards</a>
     <a class="btn" href="{{ '/concepts/#cluster-reliability' | relative_url }}">Reliability Chain Concepts</a>
     <a class="btn" href="https://www.just3ws.com/2026/12/27/audio-lab-field-guide-tools-lessons-and-changelog.html" target="_blank" rel="noopener">Field Guide &amp; Lessons Changelog</a>
     <a class="btn" href="https://www.just3ws.com/series/the-sound-above/" target="_blank" rel="noopener">The Sound Above Audio Lab</a>
@@ -85,7 +85,7 @@ image_alt: "The SLO-I-A track card showing NFR, SLI, SLO, SLA progression and li
 
 <section class="section" aria-labelledby="derived-queue-heading">
   <h2 id="derived-queue-heading">Next in Queue (Derived Songs &amp; Deterministic Videos)</h2>
-  <p class="lede">Additional tracks scoped directly from the 52-card deck for pairing with OpenPencil scenes, D2 DAGs, and 4D replay telemetry:</p>
+  <p class="lede">Additional tracks scoped directly from the deck for pairing with OpenPencil scenes, D2 DAGs, and 4D replay telemetry:</p>
   <div class="card-grid">
     <div class="card">
       <h3>POSIWID (What It Actually Does)</h3>

@@ -12,7 +12,7 @@ image: /assets/images/og-learn.png
   <div class="cta-row">
     <a class="btn primary" href="{{ '/with-vs-without/' | relative_url }}">Step 1: See the Silent Drop</a>
     <a class="btn" href="{{ '/syllabus/' | relative_url }}">8-Module Keyed Syllabus &amp; Graph</a>
-    <a class="btn" href="{{ '/cards/' | relative_url }}">Laws in a Flash (52 Cards)</a>
+    <a class="btn" href="{{ '/cards/' | relative_url }}">Engineering Concepts in a Flash (74 Cards)</a>
     <a class="btn" href="{{ '/livestream/' | relative_url }}">90-Min Masterclass Script</a>
     <a class="btn" href="{{ '/viewer/?preset=comparison' | relative_url }}">Live Evidence Viewer</a>
   </div>
