@@ -242,7 +242,7 @@ try {
         }
         mount.querySelector('[data-game-action="remembered"]').click();
       }
-      const complete = mount.textContent.includes("74 of 74");
+      const complete = mount.textContent.includes("94 of 94");
       document.getElementById("pvlModeStudyBtn")?.click();
       return {
         complete,
@@ -253,7 +253,7 @@ try {
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
       };
     })()`);
-    if (!cardsCheck.complete || !cardsCheck.deepLinked || !cardsCheck.flipped || cardsCheck.gridCards !== 74) {
+    if (!cardsCheck.complete || !cardsCheck.deepLinked || !cardsCheck.flipped || cardsCheck.gridCards !== 94) {
       throw new Error(`/cards/ interaction failed on ${vp.name}: ${JSON.stringify(cardsCheck)}`);
     }
 

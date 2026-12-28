@@ -63,11 +63,11 @@ const CARDS = [
   },
   {
     out: "assets/images/og-cards.png",
-    eyebrow: "74 cards · Quick Play",
+    eyebrow: "94 cards · Quick Play",
     titleTop: "Engineering",
     titleAccent: "Concepts in a Flash",
     sub: "Try one question at a time. Flip for a short answer, a working example, and further reading.",
-    pills: ["74 Cards · 5 Axes", "26-Pg Duplex PDF", "Anki TSV + Shorts"],
+    pills: ["94 Cards · 5 Axes", "32-Pg Duplex PDF", "Anki TSV + Shorts"],
     readout: "panoramicviewlabs.github.io/cards/",
     flashcardPreview: true,
   },

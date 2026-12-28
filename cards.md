@@ -1,9 +1,9 @@
 ---
 layout: default
-title: "Engineering Concepts in a Flash (74-Card Deck)"
-description: "An interactive, printable 74-card deck of concise engineering definitions, context, scope notes, and further reading."
+title: "Engineering Concepts in a Flash (94-Card Deck)"
+description: "An interactive, printable 94-card deck of concise engineering definitions, context, scope notes, and further reading."
 image: /assets/images/og-cards.png
-image_alt: "Engineering Concepts in a Flash: 74 two-sided study cards with definitions, context, scope notes, and further reading."
+image_alt: "Engineering Concepts in a Flash: 94 two-sided study cards with definitions, context, scope notes, and further reading."
 ---
 
 {% assign deck = site.data.laws_deck %}
@@ -15,7 +15,7 @@ image_alt: "Engineering Concepts in a Flash: 74 two-sided study cards with defin
     Answer one question, then flip for a short answer, an example, and further reading. Related cards sit together. Card numbers stay fixed so you can share them.
   </p>
   <div class="cta-row">
-    <a class="btn primary" href="{{ deck.pdf_url | relative_url }}" download>Download Duplex Printable PDF (74 Cards)</a>
+    <a class="btn primary" href="{{ deck.pdf_url | relative_url }}" download>Download Duplex Printable PDF ({{ deck.cards.size }} Cards)</a>
     <button type="button" class="btn" id="pvlExportAnkiBtn">Export Anki / Quizlet TSV</button>
     <a class="btn" href="{{ '/tracks/' | relative_url }}">Laws Audio Tracks</a>
     <a class="btn" href="{{ '/syllabus/' | relative_url }}">8-Module Keyed Syllabus</a>
@@ -27,7 +27,7 @@ image_alt: "Engineering Concepts in a Flash: 74 two-sided study cards with defin
   <div class="pvl-cards-toolbar">
     <div class="pvl-cards-toolbar-left">
       <h2 id="pvl-study-heading" style="margin:0; font-size:1.15rem;">Study &amp; Browse Deck</h2>
-      <span id="pvlCardsCount" class="pvl-cards-pill">74 of 74 cards</span>
+      <span id="pvlCardsCount" class="pvl-cards-pill">{{ deck.cards.size }} of {{ deck.cards.size }} cards</span>
     </div>
     <div class="pvl-cards-controls">
       <label class="pvl-sr-only" for="pvlCardsSearch">Filter cards by keyword</label>

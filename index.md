@@ -133,9 +133,9 @@ cd spec &amp;&amp; make proof-lab</code></pre>
       <p>Add our agent skills via <code>npx skills add panoramicviewlabs/spec</code> or inspect the 6 open repositories and Draft 2020-12 schemas.</p>
     </article>
     <article class="card">
-      <p class="card-tag">74-Card Practitioner Deck</p>
+      <p class="card-tag">94-Card Practitioner Deck</p>
       <h3><a href="{{ '/cards/' | relative_url }}">Engineering Concepts in a Flash</a></h3>
-      <p>Flip through 74 Agile-in-a-Flash style index cards (Conway, Goodhart, Nyquist, Little's Law, POSIWID), export Anki TSV, or download the duplex 3.5 × 2.5 inch printable PDF.</p>
+      <p>Flip through 94 Agile-in-a-Flash style index cards, including a new AI vocabulary set (ontology, OWL, tokens, embeddings, grounding, and more), export Anki TSV, or download the duplex 3.5 × 2.5 inch printable PDF.</p>
     </article>
   </div>
 </section>

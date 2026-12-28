@@ -322,7 +322,7 @@ nodes:
   /cards/:
     terrain: "Learn & Concepts"
     terrain_url: "/learn/"
-    provenance: "74-Card Practitioner Deck · Study, Anki TSV & Duplex Print"
+    provenance: "94-Card Practitioner Deck · Study, Anki TSV & Duplex Print"
     summary: "Agile-in-a-Flash style index cards covering Conway, Goodhart, Nyquist, Little's Law, POSIWID, and other engineering concepts."
     onward:
       - title: "Laws Soundtrack (/tracks/)"
@@ -341,7 +341,7 @@ nodes:
     provenance: "Audio Lab · High Control & The SLO-I-A"
     summary: "Concept songs teaching Requisite Variety, Goodhart's Law, and NFR -> SLI -> SLO -> SLA over deterministic OpenPencil visual frames."
     onward:
-      - title: "Engineering Concepts in a Flash (74 Cards)"
+      - title: "Engineering Concepts in a Flash (94 Cards)"
         url: "/cards/"
         note: "Flip through every law cited in the tracks"
       - title: "41 Concepts & Definitions"
