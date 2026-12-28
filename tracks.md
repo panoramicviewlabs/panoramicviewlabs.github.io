@@ -15,6 +15,7 @@ image_alt: "The SLO-I-A track card showing NFR, SLI, SLO, SLA progression and li
   <div class="cta-row">
     <a class="btn primary" href="{{ '/cards/' | relative_url }}">Study All 52 Flash Cards</a>
     <a class="btn" href="{{ '/concepts/#cluster-reliability' | relative_url }}">Reliability Chain Concepts</a>
+    <a class="btn" href="https://www.just3ws.com/2026/12/27/audio-lab-field-guide-tools-lessons-and-changelog.html" target="_blank" rel="noopener">Field Guide &amp; Lessons Changelog</a>
     <a class="btn" href="https://www.just3ws.com/series/the-sound-above/" target="_blank" rel="noopener">The Sound Above Audio Lab</a>
   </div>
 </section>
