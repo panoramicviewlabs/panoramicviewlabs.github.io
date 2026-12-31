@@ -163,3 +163,24 @@ npx skills add panoramicviewlabs/spec
 </ol>
 
 <p><strong>Discipline on critique and prompts:</strong> Treat second-model review and brainstorming prompts (such as adversarial critique or hypothetical targets from derivative summaries) as leads to investigate, never as evidence. Accept changes only when source code, contracts, traces, tests, and proofs agree.</p>
+
+<h2>First-Principles Vocabulary: From Intuition to Conceptual Scaffolding</h2>
+<p>Before running probes or writing schemas, Panoramic View separates lived engineering habits into discrete handles so human teams and AI collaborators know what each word points to in the real system. For the full essay and rewatch prep, see <a href="https://www.just3ws.com/2026/12/31/pushing-past-intuition-to-shared-definition.html" target="_blank" rel="noopener">Pushing Past Intuition to Shared Definition</a> and the <a href="https://youtu.be/Tl7yEyPeGxM" target="_blank" rel="noopener">4-minute voice-model preview</a>.</p>
+<div class="cards cols-2">
+  <article class="card">
+    <h3>The Words Gap</h3>
+    <p>Having reliable operational instinct before having discrete names for why the habit works. Without names, every discussion and AI prompt re-derives the same rules from scratch.</p>
+  </article>
+  <article class="card">
+    <h3>Shared Semantic Library &amp; Boundary Objects</h3>
+    <p>Teams with different incentives do not need identical viewpoints. They need mutual awareness of definitions and concrete boundary objects (diagrams, schemas, dossiers) anchored to system reality so gateway <code>HTTP 200</code> is never confused with settled work.</p>
+  </article>
+  <article class="card">
+    <h3>Actor Journeys &amp; Decision Intersections</h3>
+    <p>Follow what a person, webhook, or AI agent actually tries to finish end to end, then map where that usage path intersects gates, rules, flags, and state transitions. Those real embedded paths form <strong>Conceptual Scaffolding</strong>.</p>
+  </article>
+  <article class="card">
+    <h3>Survivorship Bias &amp; Absence as Signal</h3>
+    <p>Like Abraham Wald inspecting WWII bombers where the bullet holes were not, gateway logs and passing mocks mostly measure survivors. Pairing every ingress start with an explicit egress completion makes missing outcomes queryable.</p>
+  </article>
+</div>
